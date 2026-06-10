@@ -36,9 +36,9 @@
     ];
 
     $fields = [
-        ['name' => 'Stadion Mini Seyegan', 'district' => 'Seyegan, Sleman'],
-        ['name' => 'Lapangan Tridadi', 'district' => 'Sleman, Sleman'],
-        ['name' => 'Lapangan Gayam', 'district' => 'Gamping, Sleman'],
+        ['slug' => 'stadion-mini-seyegan', 'name' => 'Stadion Mini Seyegan', 'district' => 'Seyegan, Sleman'],
+        ['slug' => 'stadion-tridadi-sleman', 'name' => 'Lapangan Tridadi', 'district' => 'Sleman, Sleman'],
+        ['slug' => 'lapangan-gayam', 'name' => 'Lapangan Gayam', 'district' => 'Gamping, Sleman'],
     ];
 
     $testimonials = [
@@ -64,7 +64,7 @@
                     <a href="#berita" class="label-caps rounded bg-primary px-8 py-3 text-center text-on-primary hover:-translate-y-0.5 hover:bg-primary-container hover:shadow-lg">
                         Jelajahi Sekarang
                     </a>
-                    <a href="#lapangan" class="label-caps rounded border border-secondary bg-surface/70 px-8 py-3 text-center text-secondary backdrop-blur hover:-translate-y-0.5 hover:bg-secondary hover:text-on-primary hover:shadow-lg">
+                    <a href="{{ route('fields.index') }}" class="label-caps rounded border border-secondary bg-surface/70 px-8 py-3 text-center text-secondary backdrop-blur hover:-translate-y-0.5 hover:bg-secondary hover:text-on-primary hover:shadow-lg">
                         Lihat Lapangan
                     </a>
                 </div>
@@ -129,9 +129,14 @@
     </section>
 
     <section id="lapangan" class="fose-container py-16 md:py-20">
-        <div class="scroll-reveal mb-8">
-            <h2 class="headline mb-2 text-on-surface">Lapangan Terbaru</h2>
-            <p class="text-on-surface-variant">Fasilitas olahraga terbaik di sekitar Anda.</p>
+        <div class="scroll-reveal mb-8 flex items-end justify-between gap-6">
+            <div>
+                <h2 class="headline mb-2 text-on-surface">Lapangan Terbaru</h2>
+                <p class="text-on-surface-variant">Fasilitas olahraga terbaik di sekitar Anda.</p>
+            </div>
+            <a href="{{ route('fields.index') }}" class="label-caps hidden items-center gap-1 text-secondary hover:text-primary md:flex">
+                Lihat Semua <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
@@ -143,7 +148,7 @@
                     <div class="p-6">
                         <h3 class="mb-1 font-bold text-on-surface group-hover:text-primary">{{ $field['name'] }}</h3>
                         <p class="mb-4 text-sm text-on-surface-variant">{{ $field['district'] }}</p>
-                        <a href="#" class="label-caps block rounded border border-primary py-2 text-center text-primary hover:bg-primary hover:text-on-primary">
+                        <a href="{{ route('fields.show', $field['slug']) }}" class="label-caps block rounded border border-primary py-2 text-center text-primary hover:bg-primary hover:text-on-primary">
                             Lihat Detail
                         </a>
                     </div>

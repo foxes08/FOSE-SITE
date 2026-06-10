@@ -21,7 +21,7 @@
                 <li><a class="hover:text-primary" href="{{ route('home') }}">Home</a></li>
                 <li><a class="hover:text-primary" href="{{ route('news.index') }}">Berita</a></li>
                 <li><a class="hover:text-primary" href="{{ route('clubs.index') }}">Klub</a></li>
-                <li><a class="hover:text-primary" href="{{ route('home') }}#lapangan">Lapangan</a></li>
+                <li><a class="hover:text-primary" href="{{ route('fields.index') }}">Lapangan</a></li>
             </ul>
         </div>
 

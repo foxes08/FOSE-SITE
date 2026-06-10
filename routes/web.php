@@ -29,3 +29,11 @@ Route::get('/klub', function () {
 Route::get('/klub/{slug}', function (string $slug) {
     return view('pages.clubs.show', ['slug' => $slug]);
 })->name('clubs.show');
+
+Route::get('/lapangan', function () {
+    return view('pages.fields.index');
+})->name('fields.index');
+
+Route::get('/lapangan/{slug}', function (string $slug) {
+    return view('pages.fields.show', ['slug' => $slug]);
+})->name('fields.show');
