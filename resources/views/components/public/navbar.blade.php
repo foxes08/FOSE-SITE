@@ -4,8 +4,8 @@
         ['label' => 'Berita', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
         ['label' => 'Klub', 'href' => route('clubs.index'), 'active' => request()->routeIs('clubs.*')],
         ['label' => 'Lapangan', 'href' => route('fields.index'), 'active' => request()->routeIs('fields.*')],
-        ['label' => 'Testimoni', 'href' => route('home').'#testimoni', 'active' => false],
-        ['label' => 'Kontak', 'href' => route('home').'#kontak', 'active' => false],
+        ['label' => 'Testimoni', 'href' => route('testimonials.index'), 'active' => request()->routeIs('testimonials.*')],
+        ['label' => 'Kontak', 'href' => route('contact.index'), 'active' => request()->routeIs('contact.*')],
     ];
 @endphp
 

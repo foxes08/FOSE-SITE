@@ -37,3 +37,11 @@ Route::get('/lapangan', function () {
 Route::get('/lapangan/{slug}', function (string $slug) {
     return view('pages.fields.show', ['slug' => $slug]);
 })->name('fields.show');
+
+Route::get('/testimoni', function () {
+    return view('pages.testimonials.index');
+})->name('testimonials.index');
+
+Route::get('/kontak', function () {
+    return view('pages.contact.index');
+})->name('contact.index');

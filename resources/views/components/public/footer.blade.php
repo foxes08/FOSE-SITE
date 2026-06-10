@@ -28,8 +28,8 @@
         <div>
             <h2 class="label-caps mb-4 text-on-surface">Informasi</h2>
             <ul class="space-y-3 text-on-surface-variant">
-                <li><a class="hover:text-primary" href="{{ route('home') }}#testimoni">Testimoni</a></li>
-                <li><a class="hover:text-primary" href="{{ route('home') }}#kontak">Kontak</a></li>
+                <li><a class="hover:text-primary" href="{{ route('testimonials.index') }}">Testimoni</a></li>
+                <li><a class="hover:text-primary" href="{{ route('contact.index') }}">Kontak</a></li>
                 <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
                 <li><a class="hover:text-primary" href="#">Terms of Service</a></li>
             </ul>
