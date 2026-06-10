@@ -34,44 +34,47 @@
             </div>
         </div>
 
-        <div class="mb-8">
-            <p class="label-caps mb-3 text-on-surface-variant">Filter Kecamatan</p>
-            <div class="flex flex-wrap gap-3" data-club-filters>
-                <button type="button" data-district="all" class="label-caps rounded border border-primary bg-primary px-4 py-2 text-on-primary hover:text-on-primary">
-                    Semua Kecamatan
-                </button>
-                @foreach ($districts as $district)
-                    <button type="button" data-district="{{ $district }}" class="label-caps rounded border border-outline-variant px-4 py-2 text-on-surface-variant hover:border-primary hover:text-primary">
-                        {{ $district }}
-                    </button>
-                @endforeach
+        <div class="mb-8 grid gap-4 md:grid-cols-[220px_minmax(0,1fr)] md:items-end">
+            <div>
+                <label class="label-caps mb-3 block text-on-surface-variant" for="club-district-filter">Filter Kecamatan</label>
+                <select id="club-district-filter" data-club-filter-select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-4 py-3 text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <option value="all">Semua Kecamatan</option>
+                    @foreach ($districts as $district)
+                        <option value="{{ $district }}">{{ $district }}</option>
+                    @endforeach
+                </select>
             </div>
+            <p class="label-caps text-on-surface-variant md:text-right" data-club-filter-summary>
+                Semua kecamatan
+            </p>
         </div>
 
         <p class="label-caps mb-4 text-on-surface-variant" data-club-result-count>
             Menampilkan {{ count($clubs) }} klub
         </p>
 
-        <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4" data-club-grid>
-            @foreach ($clubs as $club)
-                <a href="{{ route('clubs.show', $club['slug']) }}" data-club-card data-name="{{ Str::lower($club['name']) }}" data-district="{{ $club['district'] }}" class="fose-card scroll-reveal group flex flex-col items-center rounded-lg p-6 text-center hover:-translate-y-1 hover:border-primary hover:shadow-lg">
-                    <div class="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface-container">
-                        @if ($club['image'])
-                            <img src="{{ $club['image'] }}" alt="{{ $club['name'] }} logo" class="h-full w-full object-cover">
-                        @else
-                            <span class="material-symbols-outlined text-4xl text-outline-variant transition-transform group-hover:scale-110 group-hover:text-primary">{{ $club['icon'] }}</span>
-                        @endif
-                    </div>
-                    <h2 class="font-bold text-on-surface group-hover:text-primary">{{ $club['name'] }}</h2>
-                    <p class="label-caps mt-2 text-on-surface-variant">Kec. {{ $club['district'] }}</p>
-                </a>
-            @endforeach
-        </div>
+        <div class="min-h-[420px]" data-club-results-area>
+            <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4" data-club-grid>
+                @foreach ($clubs as $club)
+                    <a href="{{ route('clubs.show', $club['slug']) }}" data-club-card data-name="{{ Str::lower($club['name']) }}" data-district="{{ $club['district'] }}" class="fose-card scroll-reveal group flex flex-col items-center rounded-lg p-6 text-center hover:-translate-y-1 hover:border-primary hover:shadow-lg">
+                        <div class="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface-container">
+                            @if ($club['image'])
+                                <img src="{{ $club['image'] }}" alt="{{ $club['name'] }} logo" class="h-full w-full object-cover">
+                            @else
+                                <span class="material-symbols-outlined text-4xl text-outline-variant transition-transform group-hover:scale-110 group-hover:text-primary">{{ $club['icon'] }}</span>
+                            @endif
+                        </div>
+                        <h2 class="font-bold text-on-surface group-hover:text-primary">{{ $club['name'] }}</h2>
+                        <p class="label-caps mt-2 text-on-surface-variant">Kec. {{ $club['district'] }}</p>
+                    </a>
+                @endforeach
+            </div>
 
-        <div class="fose-card mt-8 hidden rounded-lg p-8 text-center" data-club-empty>
-            <span class="material-symbols-outlined mb-3 text-5xl text-outline-variant">search_off</span>
-            <h2 class="headline mb-2 text-on-surface">Klub tidak ditemukan</h2>
-            <p class="text-on-surface-variant">Coba pilih kecamatan lain atau gunakan kata kunci pencarian yang berbeda.</p>
+            <div class="fose-card mt-8 hidden rounded-lg p-8 text-center" data-club-empty>
+                <span class="material-symbols-outlined mb-3 text-5xl text-outline-variant">search_off</span>
+                <h2 class="headline mb-2 text-on-surface">Klub tidak ditemukan</h2>
+                <p class="text-on-surface-variant">Coba pilih kecamatan lain atau gunakan kata kunci pencarian yang berbeda.</p>
+            </div>
         </div>
 
         <noscript>
@@ -93,7 +96,7 @@
             </div>
         </noscript>
 
-        <nav class="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
+        <nav class="mt-12 hidden items-center justify-center gap-2" aria-label="Pagination" data-club-pagination>
             <button class="flex h-10 w-10 items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary" type="button">
                 <span class="material-symbols-outlined">chevron_left</span>
             </button>
