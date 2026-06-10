@@ -64,11 +64,26 @@
                         <h2 class="headline mb-2">Ikuti Kami</h2>
                         <p class="mb-6 text-on-primary/80">Dapatkan update terbaru seputar sepak bola Sleman.</p>
                         <div class="relative z-10 flex gap-3">
-                            @foreach (['IG', 'TW', 'FB', 'YT'] as $social)
-                                <a href="#" class="label-caps flex h-10 w-10 items-center justify-center rounded bg-on-primary/10 hover:-translate-y-0.5 hover:bg-on-primary/20" aria-label="{{ $social }}">
-                                    {{ $social }}
-                                </a>
-                            @endforeach
+                            <a href="#" class="flex h-10 w-10 items-center justify-center rounded bg-on-primary/10 hover:-translate-y-0.5 hover:bg-on-primary/20" aria-label="Instagram FOSE">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+                                    <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95Zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 6.6A5.4 5.4 0 1 1 6.6 12 5.4 5.4 0 0 1 12 6.6Zm0 1.8A3.6 3.6 0 1 0 15.6 12 3.6 3.6 0 0 0 12 8.4Z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="flex h-10 w-10 items-center justify-center rounded bg-on-primary/10 hover:-translate-y-0.5 hover:bg-on-primary/20" aria-label="X FOSE">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+                                    <path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-7.4L5.63 22H2.5l7.24-8.28L1.2 2h6.4l4.43 6.8L18.9 2Zm-1.1 18.1h1.72L6.7 3.8H4.86Z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="flex h-10 w-10 items-center justify-center rounded bg-on-primary/10 hover:-translate-y-0.5 hover:bg-on-primary/20" aria-label="Facebook FOSE">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+                                    <path d="M13.45 22v-8.18h2.77l.41-3.2h-3.18V8.58c0-.93.26-1.55 1.6-1.55h1.71V4.16A23.5 23.5 0 0 0 14.28 4c-2.46 0-4.14 1.5-4.14 4.26v2.36H7.36v3.2h2.78V22Z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="flex h-10 w-10 items-center justify-center rounded bg-on-primary/10 hover:-translate-y-0.5 hover:bg-on-primary/20" aria-label="YouTube FOSE">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+                                    <path d="M21.58 7.19a2.98 2.98 0 0 0-2.1-2.11C17.62 4.6 12 4.6 12 4.6s-5.63 0-7.48.48a2.98 2.98 0 0 0-2.1 2.11A31.6 31.6 0 0 0 2 12a31.6 31.6 0 0 0 .42 4.81 2.98 2.98 0 0 0 2.1 2.11c1.85.48 7.48.48 7.48.48s5.62 0 7.48-.48a2.98 2.98 0 0 0 2.1-2.11A31.6 31.6 0 0 0 22 12a31.6 31.6 0 0 0-.42-4.81ZM10.2 15.1V8.9L15.65 12Z"/>
+                                </svg>
+                            </a>
                         </div>
                         <span class="material-symbols-outlined pointer-events-none absolute -bottom-5 -right-5 text-[120px] opacity-10">sports_soccer</span>
                     </article>
@@ -133,25 +148,27 @@
             </div>
         </section>
 
-        <section class="scroll-reveal relative h-[400px] overflow-hidden border-y border-outline-variant bg-surface-container md:h-[500px]">
-            <div class="absolute inset-0 bg-[linear-gradient(45deg,rgba(158,0,31,0.10)_25%,transparent_25%),linear-gradient(-45deg,rgba(67,91,159,0.10)_25%,transparent_25%),linear-gradient(45deg,transparent_75%,rgba(158,0,31,0.10)_75%),linear-gradient(-45deg,transparent_75%,rgba(67,91,159,0.10)_75%)] bg-[length:48px_48px] bg-[position:0_0,0_24px,24px_-24px,-24px_0]"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#fcf9f8_80%)] opacity-80"></div>
-            <div class="absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
-                <div class="relative mb-2 rounded bg-primary px-4 py-2 text-on-primary shadow-lg">
-                    <span class="label-caps">Stadion Maguwoharjo</span>
-                    <span class="absolute -bottom-2 left-1/2 h-0 w-0 -translate-x-1/2 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-primary"></span>
+        <section class="fose-container pb-16 md:pb-20">
+            <div class="fose-card scroll-reveal rounded-lg p-6 md:p-8">
+                <div class="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                    <div>
+                        <p class="label-caps mb-2 text-secondary">Lokasi Kantor</p>
+                        <h2 class="headline text-on-surface">Temukan FOSE</h2>
+                    </div>
+                    <p class="max-w-md text-sm leading-6 text-on-surface-variant">
+                        Kantor pusat FOSE berada di kawasan Maguwoharjo untuk memudahkan koordinasi komunitas, liputan, dan kolaborasi lokal.
+                    </p>
                 </div>
-                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20">
-                    <div class="h-4 w-4 rounded-full bg-primary shadow-[0_0_0_8px_rgba(158,0,31,0.22)]"></div>
-                </div>
-            </div>
-            <div class="absolute bottom-6 right-6 z-10 flex flex-col gap-2 md:right-10">
-                <button class="flex h-10 w-10 items-center justify-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container hover:text-primary" type="button">
-                    <span class="material-symbols-outlined">add</span>
-                </button>
-                <button class="flex h-10 w-10 items-center justify-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container hover:text-primary" type="button">
-                    <span class="material-symbols-outlined">remove</span>
-                </button>
+
+                <div
+                    class="map-surface min-h-[340px] overflow-hidden rounded-lg border border-outline-variant"
+                    data-map
+                    data-map-lat="-7.750614"
+                    data-map-lng="110.418727"
+                    data-map-zoom="14"
+                    data-map-title="Football of Sleman HQ"
+                    data-map-subtitle="Jl. Stadion Maguwoharjo No. 1, Maguwoharjo, Depok, Sleman"
+                ></div>
             </div>
         </section>
     </main>
