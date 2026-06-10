@@ -33,4 +33,68 @@ document.addEventListener('DOMContentLoaded', () => {
             progressBar.style.width = `${progress}%`;
         });
     }
+
+    const clubDirectory = document.querySelector('[data-club-directory]');
+
+    if (clubDirectory) {
+        const searchInput = clubDirectory.querySelector('[data-club-search]');
+        const filterButtons = [...clubDirectory.querySelectorAll('button[data-district]')];
+        const clubCards = [...clubDirectory.querySelectorAll('[data-club-card]')];
+        const resultCount = clubDirectory.querySelector('[data-club-result-count]');
+        const emptyState = clubDirectory.querySelector('[data-club-empty]');
+        const activeClasses = ['border-primary', 'bg-primary', 'text-on-primary', 'hover:text-on-primary'];
+        const inactiveClasses = ['border-outline-variant', 'text-on-surface-variant', 'hover:border-primary', 'hover:text-primary'];
+        let activeDistrict = 'all';
+
+        const updateButtonState = () => {
+            filterButtons.forEach((button) => {
+                const isActive = button.dataset.district === activeDistrict;
+
+                button.classList.toggle('bg-primary', isActive);
+                button.classList.toggle('border-primary', isActive);
+                button.classList.toggle('text-on-primary', isActive);
+                button.classList.toggle('hover:text-on-primary', isActive);
+
+                inactiveClasses.forEach((className) => button.classList.toggle(className, !isActive));
+                activeClasses.forEach((className) => button.classList.toggle(className, isActive));
+            });
+        };
+
+        const applyClubFilters = () => {
+            const keyword = (searchInput?.value || '').trim().toLowerCase();
+            let visibleCount = 0;
+
+            clubCards.forEach((card) => {
+                const matchesDistrict = activeDistrict === 'all' || card.dataset.district === activeDistrict;
+                const matchesKeyword = !keyword || `${card.dataset.name} ${card.dataset.district}`.toLowerCase().includes(keyword);
+                const isVisible = matchesDistrict && matchesKeyword;
+
+                card.classList.toggle('hidden', !isVisible);
+
+                if (isVisible) {
+                    visibleCount += 1;
+                }
+            });
+
+            if (resultCount) {
+                resultCount.textContent = `Menampilkan ${visibleCount} klub`;
+            }
+
+            if (emptyState) {
+                emptyState.classList.toggle('hidden', visibleCount > 0);
+            }
+        };
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                activeDistrict = button.dataset.district || 'all';
+                updateButtonState();
+                applyClubFilters();
+            });
+        });
+
+        searchInput?.addEventListener('input', applyClubFilters);
+        updateButtonState();
+        applyClubFilters();
+    }
 });

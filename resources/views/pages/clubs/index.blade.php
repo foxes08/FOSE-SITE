@@ -14,10 +14,12 @@
         ['slug' => 'seyegan-boys', 'name' => 'Seyegan Boys', 'district' => 'Seyegan', 'icon' => 'groups', 'image' => null],
         ['slug' => 'prambanan-city', 'name' => 'Prambanan City', 'district' => 'Prambanan', 'icon' => 'military_tech', 'image' => null],
     ];
+
+    $districts = collect($clubs)->pluck('district')->unique()->sort()->values();
 @endphp
 
 @section('content')
-    <section class="fose-container min-h-screen py-16 md:py-20">
+    <section class="fose-container min-h-screen py-16 md:py-20" data-club-directory>
         <div class="scroll-reveal mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
                 <p class="label-caps mb-4 text-secondary">Direktori FOSE</p>
@@ -28,21 +30,31 @@
             </div>
             <div class="relative w-full md:w-80">
                 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-                <input type="text" placeholder="Cari nama klub atau kecamatan..." class="w-full rounded border border-outline-variant bg-surface-container-lowest py-3 pl-10 pr-4 text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <input type="search" data-club-search placeholder="Cari nama klub atau kecamatan..." class="w-full rounded border border-outline-variant bg-surface-container-lowest py-3 pl-10 pr-4 text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
             </div>
         </div>
 
-        <div class="mb-8 flex flex-wrap gap-3">
-            @foreach (['All Districts', 'Depok', 'Mlati', 'Godean', 'Ngaglik'] as $district)
-                <button type="button" class="label-caps rounded border border-outline-variant px-4 py-2 text-on-surface-variant hover:border-primary hover:text-primary {{ $loop->first ? 'bg-primary text-on-primary hover:text-on-primary' : '' }}">
-                    {{ $district }}
+        <div class="mb-8">
+            <p class="label-caps mb-3 text-on-surface-variant">Filter Kecamatan</p>
+            <div class="flex flex-wrap gap-3" data-club-filters>
+                <button type="button" data-district="all" class="label-caps rounded border border-primary bg-primary px-4 py-2 text-on-primary hover:text-on-primary">
+                    Semua Kecamatan
                 </button>
-            @endforeach
+                @foreach ($districts as $district)
+                    <button type="button" data-district="{{ $district }}" class="label-caps rounded border border-outline-variant px-4 py-2 text-on-surface-variant hover:border-primary hover:text-primary">
+                        {{ $district }}
+                    </button>
+                @endforeach
+            </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+        <p class="label-caps mb-4 text-on-surface-variant" data-club-result-count>
+            Menampilkan {{ count($clubs) }} klub
+        </p>
+
+        <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4" data-club-grid>
             @foreach ($clubs as $club)
-                <a href="{{ route('clubs.show', $club['slug']) }}" class="fose-card scroll-reveal group flex flex-col items-center rounded-lg p-6 text-center hover:-translate-y-1 hover:border-primary hover:shadow-lg">
+                <a href="{{ route('clubs.show', $club['slug']) }}" data-club-card data-name="{{ Str::lower($club['name']) }}" data-district="{{ $club['district'] }}" class="fose-card scroll-reveal group flex flex-col items-center rounded-lg p-6 text-center hover:-translate-y-1 hover:border-primary hover:shadow-lg">
                     <div class="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface-container">
                         @if ($club['image'])
                             <img src="{{ $club['image'] }}" alt="{{ $club['name'] }} logo" class="h-full w-full object-cover">
@@ -55,6 +67,31 @@
                 </a>
             @endforeach
         </div>
+
+        <div class="fose-card mt-8 hidden rounded-lg p-8 text-center" data-club-empty>
+            <span class="material-symbols-outlined mb-3 text-5xl text-outline-variant">search_off</span>
+            <h2 class="headline mb-2 text-on-surface">Klub tidak ditemukan</h2>
+            <p class="text-on-surface-variant">Coba pilih kecamatan lain atau gunakan kata kunci pencarian yang berbeda.</p>
+        </div>
+
+        <noscript>
+            <div class="mt-10 space-y-8">
+                @foreach ($districts as $district)
+                    <section>
+                        <h2 class="headline mb-4 text-primary">Kecamatan {{ $district }}</h2>
+                        <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+                            @foreach (collect($clubs)->where('district', $district) as $club)
+                                <a href="{{ route('clubs.show', $club['slug']) }}" class="fose-card flex flex-col items-center rounded-lg p-6 text-center">
+                                    <span class="material-symbols-outlined mb-3 text-4xl text-primary">{{ $club['icon'] }}</span>
+                                    <span class="font-bold text-on-surface">{{ $club['name'] }}</span>
+                                    <span class="label-caps mt-2 text-on-surface-variant">Kec. {{ $club['district'] }}</span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </section>
+                @endforeach
+            </div>
+        </noscript>
 
         <nav class="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
             <button class="flex h-10 w-10 items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary" type="button">
