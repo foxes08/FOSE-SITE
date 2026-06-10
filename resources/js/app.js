@@ -34,6 +34,49 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    const mobileNavRoot = document.querySelector('[data-mobile-nav-root]');
+
+    if (mobileNavRoot) {
+        const toggleButton = mobileNavRoot.querySelector('[data-mobile-nav-toggle]');
+        const overlay = mobileNavRoot.querySelector('[data-mobile-nav-overlay]');
+        const closeButtons = [...mobileNavRoot.querySelectorAll('[data-mobile-nav-close]')];
+        const navLinks = [...mobileNavRoot.querySelectorAll('.mobile-nav-link')];
+
+        const closeMobileNav = () => {
+            toggleButton?.setAttribute('aria-expanded', 'false');
+            overlay?.classList.add('hidden');
+            overlay?.removeAttribute('data-open');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        const openMobileNav = () => {
+            toggleButton?.setAttribute('aria-expanded', 'true');
+            overlay?.classList.remove('hidden');
+            overlay?.setAttribute('data-open', 'true');
+            document.body.classList.add('overflow-hidden');
+        };
+
+        toggleButton?.addEventListener('click', () => {
+            const isExpanded = toggleButton.getAttribute('aria-expanded') === 'true';
+
+            if (isExpanded) {
+                closeMobileNav();
+                return;
+            }
+
+            openMobileNav();
+        });
+
+        closeButtons.forEach((button) => button.addEventListener('click', closeMobileNav));
+        navLinks.forEach((link) => link.addEventListener('click', closeMobileNav));
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeMobileNav();
+            }
+        });
+    }
+
     const clubDirectory = document.querySelector('[data-club-directory]');
 
     if (clubDirectory) {

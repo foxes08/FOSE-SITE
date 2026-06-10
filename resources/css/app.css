@@ -169,6 +169,21 @@
         transition: color 180ms ease, transform 180ms ease;
     }
 
+    .mobile-nav-overlay[data-open="true"] .mobile-nav-panel {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    .mobile-nav-panel {
+        transform: translateX(100%);
+        opacity: 0.96;
+        transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+    }
+
+    .mobile-nav-link {
+        backdrop-filter: blur(10px);
+    }
+
     .map-surface {
         min-height: 18rem;
         background:
