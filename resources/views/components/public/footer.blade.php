@@ -19,17 +19,17 @@
             <h2 class="label-caps mb-4 text-on-surface">Navigasi</h2>
             <ul class="space-y-3 text-on-surface-variant">
                 <li><a class="hover:text-primary" href="{{ route('home') }}">Home</a></li>
-                <li><a class="hover:text-primary" href="#berita">Berita</a></li>
-                <li><a class="hover:text-primary" href="#klub">Klub</a></li>
-                <li><a class="hover:text-primary" href="#lapangan">Lapangan</a></li>
+                <li><a class="hover:text-primary" href="{{ route('news.index') }}">Berita</a></li>
+                <li><a class="hover:text-primary" href="{{ route('home') }}#klub">Klub</a></li>
+                <li><a class="hover:text-primary" href="{{ route('home') }}#lapangan">Lapangan</a></li>
             </ul>
         </div>
 
         <div>
             <h2 class="label-caps mb-4 text-on-surface">Informasi</h2>
             <ul class="space-y-3 text-on-surface-variant">
-                <li><a class="hover:text-primary" href="#testimoni">Testimoni</a></li>
-                <li><a class="hover:text-primary" href="#kontak">Kontak</a></li>
+                <li><a class="hover:text-primary" href="{{ route('home') }}#testimoni">Testimoni</a></li>
+                <li><a class="hover:text-primary" href="{{ route('home') }}#kontak">Kontak</a></li>
                 <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
                 <li><a class="hover:text-primary" href="#">Terms of Service</a></li>
             </ul>

@@ -78,14 +78,14 @@
                 <h2 class="headline mb-2 text-on-surface">Berita Terbaru</h2>
                 <p class="text-on-surface-variant">Update terkini dari lapangan Sleman.</p>
             </div>
-            <a href="#" class="label-caps hidden items-center gap-1 text-secondary hover:text-primary md:flex">
+            <a href="{{ route('news.index') }}" class="label-caps hidden items-center gap-1 text-secondary hover:text-primary md:flex">
                 Lihat Semua <span class="material-symbols-outlined text-base">arrow_forward</span>
             </a>
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
             @foreach ($news as $item)
-                <article class="fose-card scroll-reveal group overflow-hidden rounded-lg hover:-translate-y-1 hover:shadow-lg">
+                <a href="{{ route('news.show', 'persikaba-menang-dramatis-atas-pss-sleman-b') }}" class="fose-card scroll-reveal group block overflow-hidden rounded-lg hover:-translate-y-1 hover:shadow-lg">
                     <div class="h-48 overflow-hidden bg-surface-container-high">
                         <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
                     </div>
@@ -97,7 +97,7 @@
                         <h3 class="mb-2 text-lg font-semibold leading-7 text-on-surface group-hover:text-primary">{{ $item['title'] }}</h3>
                         <p class="line-clamp-2 text-on-surface-variant">{{ $item['excerpt'] }}</p>
                     </div>
-                </article>
+                </a>
             @endforeach
         </div>
     </section>

@@ -1,11 +1,11 @@
 @php
     $links = [
         ['label' => 'Home', 'href' => route('home'), 'active' => request()->routeIs('home')],
-        ['label' => 'Berita', 'href' => '#berita', 'active' => false],
-        ['label' => 'Klub', 'href' => '#klub', 'active' => false],
-        ['label' => 'Lapangan', 'href' => '#lapangan', 'active' => false],
-        ['label' => 'Testimoni', 'href' => '#testimoni', 'active' => false],
-        ['label' => 'Kontak', 'href' => '#kontak', 'active' => false],
+        ['label' => 'Berita', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
+        ['label' => 'Klub', 'href' => route('home').'#klub', 'active' => false],
+        ['label' => 'Lapangan', 'href' => route('home').'#lapangan', 'active' => false],
+        ['label' => 'Testimoni', 'href' => route('home').'#testimoni', 'active' => false],
+        ['label' => 'Kontak', 'href' => route('home').'#kontak', 'active' => false],
     ];
 @endphp
 

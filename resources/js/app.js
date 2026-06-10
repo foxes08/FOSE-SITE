@@ -21,4 +21,16 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     revealItems.forEach((item) => observer.observe(item));
+
+    const progressBar = document.getElementById('progress-bar');
+
+    if (progressBar) {
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = height > 0 ? (scrollTop / height) * 100 : 0;
+
+            progressBar.style.width = `${progress}%`;
+        });
+    }
 });

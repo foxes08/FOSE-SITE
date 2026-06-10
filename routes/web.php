@@ -13,3 +13,11 @@ Route::get('/login', function () {
 Route::get('/register', function () {
     return view('pages.auth.register');
 })->name('register');
+
+Route::get('/berita', function () {
+    return view('pages.news.index');
+})->name('news.index');
+
+Route::get('/berita/{slug}', function (string $slug) {
+    return view('pages.news.show', ['slug' => $slug]);
+})->name('news.show');
