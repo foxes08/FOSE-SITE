@@ -66,7 +66,7 @@
 
 @section('content')
     <section class="fose-container min-h-screen py-16 md:py-20" data-field-directory>
-        <div class="scroll-reveal mb-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)] lg:items-end">
+        <div class="scroll-reveal mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
                 <p class="label-caps mb-4 text-secondary">Direktori FOSE</p>
                 <h1 class="display-title mb-3 text-on-surface">Direktori Lapangan</h1>
@@ -75,12 +75,10 @@
                 </p>
             </div>
 
-            <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_180px]">
-                <label class="relative block">
-                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-                    <input type="search" data-field-search placeholder="Cari nama lapangan atau kecamatan..." class="w-full rounded border border-outline-variant bg-surface-container-lowest py-3 pl-10 pr-4 text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
-                </label>
-            </div>
+            <label class="relative w-full md:w-80">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input type="search" data-field-search placeholder="Cari nama lapangan atau kecamatan..." class="w-full rounded border border-outline-variant bg-surface-container-lowest py-3 pl-10 pr-4 text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
         </div>
 
         <div class="mb-8 grid gap-4 md:grid-cols-[220px_minmax(0,1fr)] md:items-end">
