@@ -264,6 +264,31 @@ document.addEventListener('DOMContentLoaded', async () => {
         applyFieldFilters();
     }
 
+    const newsDirectory = document.querySelector('[data-news-directory]');
+
+    if (newsDirectory) {
+        const newsCards = [...newsDirectory.querySelectorAll('[data-news-card]')];
+        const resultCount = newsDirectory.querySelector('[data-news-result-count]');
+        const emptyState = newsDirectory.querySelector('[data-news-empty]');
+        const pagination = newsDirectory.querySelector('[data-news-pagination]');
+        const cardsPerPage = 6;
+        const visibleCount = newsCards.length;
+
+        if (resultCount) {
+            resultCount.textContent = `Menampilkan ${visibleCount} berita`;
+        }
+
+        if (emptyState) {
+            emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        if (pagination) {
+            const shouldShowPagination = visibleCount > cardsPerPage;
+            pagination.classList.toggle('hidden', !shouldShowPagination);
+            pagination.classList.toggle('flex', shouldShowPagination);
+        }
+    }
+
     const mapContainers = [...document.querySelectorAll('[data-map]')];
 
     if (mapContainers.length > 0) {

@@ -164,6 +164,11 @@
         transform: scale(1);
     }
 
+    .news-rank {
+        color: color-mix(in srgb, var(--color-on-surface) 12%, white);
+        transition: color 180ms ease, transform 180ms ease;
+    }
+
     .map-surface {
         min-height: 18rem;
         background:

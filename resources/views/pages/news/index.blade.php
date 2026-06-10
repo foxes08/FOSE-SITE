@@ -61,7 +61,7 @@
 @endphp
 
 @section('content')
-    <section class="fose-container py-16 md:py-20">
+    <section class="fose-container py-16 md:py-20" data-news-directory>
         <div class="scroll-reveal mb-12">
             <p class="label-caps mb-4 text-secondary">Football of Sleman</p>
             <h1 class="display-title mb-4 text-on-surface">Berita Terkini</h1>
@@ -80,29 +80,41 @@
                     @endforeach
                 </div>
 
-                <div class="grid gap-6 md:grid-cols-2">
-                    @foreach ($articles as $article)
-                        <a href="{{ route('news.show', $article['slug']) }}" class="fose-card scroll-reveal group block overflow-hidden rounded-lg hover:-translate-y-1 hover:border-primary hover:shadow-lg {{ $article['featured'] ? 'md:col-span-2' : '' }}">
-                            <div class="relative overflow-hidden bg-surface-container-high {{ $article['featured'] ? 'h-72 md:h-80' : 'h-48' }}">
-                                <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                @if ($article['featured'])
-                                    <span class="label-caps absolute left-4 top-4 rounded bg-primary px-2 py-1 text-[10px] text-on-primary shadow-md">Hot News</span>
-                                @endif
-                            </div>
-                            <div class="p-6">
-                                <div class="label-caps mb-2 flex items-center gap-2 text-on-surface-variant">
-                                    <span>{{ $article['date'] }}</span>
-                                    <span>•</span>
-                                    <span class="text-primary">{{ $article['category'] }}</span>
+                <p class="label-caps mb-4 text-on-surface-variant" data-news-result-count>
+                    Menampilkan {{ count($articles) }} berita
+                </p>
+
+                <div class="min-h-[520px]" data-news-results-area>
+                    <div class="grid gap-6 md:grid-cols-2" data-news-grid>
+                        @foreach ($articles as $article)
+                            <a href="{{ route('news.show', $article['slug']) }}" data-news-card class="fose-card scroll-reveal group block overflow-hidden rounded-lg hover:-translate-y-1 hover:border-primary hover:shadow-lg {{ $article['featured'] ? 'md:col-span-2' : '' }}">
+                                <div class="relative overflow-hidden bg-surface-container-high {{ $article['featured'] ? 'h-72 md:h-80' : 'h-48' }}">
+                                    <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                    @if ($article['featured'])
+                                        <span class="label-caps absolute left-4 top-4 rounded bg-primary px-2 py-1 text-[10px] text-on-primary shadow-md">Hot News</span>
+                                    @endif
                                 </div>
-                                <h2 class="{{ $article['featured'] ? 'headline' : 'text-lg font-bold leading-7' }} mb-2 text-on-surface group-hover:text-primary">{{ $article['title'] }}</h2>
-                                <p class="line-clamp-2 text-on-surface-variant">{{ $article['excerpt'] }}</p>
-                            </div>
-                        </a>
-                    @endforeach
+                                <div class="p-6">
+                                    <div class="label-caps mb-2 flex items-center gap-2 text-on-surface-variant">
+                                        <span>{{ $article['date'] }}</span>
+                                        <span>•</span>
+                                        <span class="text-primary">{{ $article['category'] }}</span>
+                                    </div>
+                                    <h2 class="{{ $article['featured'] ? 'headline' : 'text-lg font-bold leading-7' }} mb-2 text-on-surface group-hover:text-primary">{{ $article['title'] }}</h2>
+                                    <p class="line-clamp-2 text-on-surface-variant">{{ $article['excerpt'] }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+
+                    <div class="fose-card mt-8 hidden rounded-lg p-8 text-center" data-news-empty>
+                        <span class="material-symbols-outlined mb-3 text-5xl text-outline-variant">newsmode</span>
+                        <h2 class="headline mb-2 text-on-surface">Belum ada berita</h2>
+                        <p class="text-on-surface-variant">Filter yang dipilih belum memiliki artikel. Coba kategori lain untuk melihat berita terbaru.</p>
+                    </div>
                 </div>
 
-                <nav class="scroll-reveal mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
+                <nav class="scroll-reveal mt-12 hidden items-center justify-center gap-2" aria-label="Pagination" data-news-pagination>
                     <button class="flex h-10 w-10 items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary" type="button">
                         <span class="material-symbols-outlined text-sm">chevron_left</span>
                     </button>
@@ -125,7 +137,7 @@
                     <div class="space-y-5">
                         @foreach ($popular as $item)
                             <a href="{{ route('news.show', 'persikaba-menang-dramatis-atas-pss-sleman-b') }}" class="group -mx-2 flex gap-4 rounded-lg p-2 hover:bg-surface-container">
-                                <span class="display-title leading-none text-surface-variant group-hover:-translate-y-1 group-hover:text-primary-container">{{ $loop->iteration }}</span>
+                                <span class="news-rank display-title leading-none group-hover:-translate-y-1 group-hover:text-primary">{{ $loop->iteration }}</span>
                                 <span>
                                     <span class="block font-bold leading-6 text-on-surface group-hover:text-primary">{{ $item['title'] }}</span>
                                     <span class="label-caps mt-1 block text-on-surface-variant">{{ $item['reads'] }}</span>
