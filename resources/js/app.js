@@ -38,7 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (clubDirectory) {
         const searchInput = clubDirectory.querySelector('[data-club-search]');
-        const filterSelect = clubDirectory.querySelector('[data-club-filter-select]');
+        const filterRoot = clubDirectory.querySelector('[data-club-filter]');
+        const filterTrigger = clubDirectory.querySelector('[data-club-filter-trigger]');
+        const filterMenu = clubDirectory.querySelector('[data-club-filter-menu]');
+        const filterLabel = clubDirectory.querySelector('[data-club-filter-label]');
+        const filterOptions = [...clubDirectory.querySelectorAll('[data-club-filter-option]')];
         const filterSummary = clubDirectory.querySelector('[data-club-filter-summary]');
         const clubCards = [...clubDirectory.querySelectorAll('[data-club-card]')];
         const resultCount = clubDirectory.querySelector('[data-club-result-count]');
@@ -46,6 +50,32 @@ document.addEventListener('DOMContentLoaded', () => {
         const pagination = clubDirectory.querySelector('[data-club-pagination]');
         const cardsPerPage = 8;
         let activeDistrict = 'all';
+
+        const closeClubFilterMenu = () => {
+            filterTrigger?.setAttribute('aria-expanded', 'false');
+            filterMenu?.classList.add('hidden');
+        };
+
+        const openClubFilterMenu = () => {
+            filterTrigger?.setAttribute('aria-expanded', 'true');
+            filterMenu?.classList.remove('hidden');
+        };
+
+        const syncClubFilterUI = () => {
+            filterOptions.forEach((option) => {
+                const isActive = option.dataset.value === activeDistrict;
+
+                option.classList.toggle('is-active', isActive);
+                option.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            if (filterLabel) {
+                const activeOption = filterOptions.find((option) => option.dataset.value === activeDistrict);
+                const optionText = activeOption?.querySelector('span')?.textContent?.trim();
+
+                filterLabel.textContent = optionText || 'Semua Kecamatan';
+            }
+        };
 
         const applyClubFilters = () => {
             const keyword = (searchInput?.value || '').trim().toLowerCase();
@@ -82,12 +112,40 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        filterSelect?.addEventListener('change', () => {
-            activeDistrict = filterSelect.value || 'all';
-            applyClubFilters();
+        filterTrigger?.addEventListener('click', () => {
+            const isExpanded = filterTrigger.getAttribute('aria-expanded') === 'true';
+
+            if (isExpanded) {
+                closeClubFilterMenu();
+                return;
+            }
+
+            openClubFilterMenu();
+        });
+
+        filterOptions.forEach((option) => {
+            option.addEventListener('click', () => {
+                activeDistrict = option.dataset.value || 'all';
+                syncClubFilterUI();
+                applyClubFilters();
+                closeClubFilterMenu();
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!filterRoot?.contains(event.target)) {
+                closeClubFilterMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeClubFilterMenu();
+            }
         });
 
         searchInput?.addEventListener('input', applyClubFilters);
+        syncClubFilterUI();
         applyClubFilters();
     }
 });

@@ -36,13 +36,31 @@
 
         <div class="mb-8 grid gap-4 md:grid-cols-[220px_minmax(0,1fr)] md:items-end">
             <div>
-                <label class="label-caps mb-3 block text-on-surface-variant" for="club-district-filter">Filter Kecamatan</label>
-                <select id="club-district-filter" data-club-filter-select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-4 py-3 text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
-                    <option value="all">Semua Kecamatan</option>
-                    @foreach ($districts as $district)
-                        <option value="{{ $district }}">{{ $district }}</option>
-                    @endforeach
-                </select>
+                <p class="label-caps mb-3 block text-on-surface-variant">Filter Kecamatan</p>
+                <div class="relative" data-club-filter>
+                    <button type="button" data-club-filter-trigger aria-haspopup="listbox" aria-expanded="false" class="club-filter-trigger group flex w-full items-center justify-between rounded border border-outline-variant bg-surface-container-lowest px-4 py-3 text-left text-on-surface shadow-sm outline-none hover:border-primary focus:border-primary focus:ring-2 focus:ring-primary/20">
+                        <span>
+                            <span class="label-caps mb-1 block text-on-surface-variant">Kecamatan</span>
+                            <span data-club-filter-label class="block text-lg font-medium leading-6">Semua Kecamatan</span>
+                        </span>
+                        <span class="material-symbols-outlined club-filter-chevron text-on-surface-variant">expand_more</span>
+                    </button>
+
+                    <div class="club-filter-menu absolute left-0 top-[calc(100%+0.5rem)] z-20 hidden w-full overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest shadow-[0_18px_45px_rgba(0,35,102,0.12)]" data-club-filter-menu>
+                        <div class="max-h-80 overflow-y-auto py-2">
+                            <button type="button" role="option" data-club-filter-option data-value="all" aria-selected="true" class="club-filter-option is-active flex w-full items-center justify-between px-4 py-3 text-left text-on-surface">
+                                <span>Semua Kecamatan</span>
+                                <span class="material-symbols-outlined text-base">check</span>
+                            </button>
+                            @foreach ($districts as $district)
+                                <button type="button" role="option" data-club-filter-option data-value="{{ $district }}" aria-selected="false" class="club-filter-option flex w-full items-center justify-between px-4 py-3 text-left text-on-surface">
+                                    <span>{{ $district }}</span>
+                                    <span class="material-symbols-outlined text-base">check</span>
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
             </div>
             <p class="label-caps text-on-surface-variant md:text-right" data-club-filter-summary>
                 Semua kecamatan

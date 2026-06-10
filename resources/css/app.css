@@ -123,4 +123,35 @@
         opacity: 1;
         transform: translateY(0);
     }
+
+    .club-filter-trigger[aria-expanded="true"] .club-filter-chevron {
+        transform: rotate(180deg);
+        color: var(--color-primary);
+    }
+
+    .club-filter-option {
+        transition: background-color 180ms ease, color 180ms ease, padding-left 180ms ease;
+    }
+
+    .club-filter-option .material-symbols-outlined {
+        opacity: 0;
+        transform: scale(0.85);
+        transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .club-filter-option:hover {
+        background: color-mix(in srgb, var(--color-primary) 6%, white);
+        color: var(--color-primary);
+        padding-left: 1.25rem;
+    }
+
+    .club-filter-option.is-active {
+        background: color-mix(in srgb, var(--color-primary) 10%, white);
+        color: var(--color-primary);
+    }
+
+    .club-filter-option.is-active .material-symbols-outlined {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
