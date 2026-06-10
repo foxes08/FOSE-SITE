@@ -12,7 +12,26 @@
         'Area Parkir Luas',
     ];
 
-    $clubs = ['PSS Sleman', 'Sleman United', 'PS HW Sleman'];
+    $clubs = [
+        [
+            'name' => 'PSS Sleman',
+            'slug' => 'ps-sleman-muda',
+            'image' => 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=500&q=80',
+            'icon' => 'shield',
+        ],
+        [
+            'name' => 'Sleman United',
+            'slug' => 'godean-fc',
+            'image' => 'https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=500&q=80',
+            'icon' => 'sports_soccer',
+        ],
+        [
+            'name' => 'PS HW Sleman',
+            'slug' => 'prambanan-city',
+            'image' => null,
+            'icon' => 'military_tech',
+        ],
+    ];
 
     $hours = [
         ['day' => 'Senin-Jumat', 'time' => '06:00 - 22:00'],
@@ -94,9 +113,15 @@
                     <h2 class="headline mb-5 border-b border-outline-variant pb-3 text-primary">Klub Pengguna Homebase</h2>
                     <div class="grid gap-4 sm:grid-cols-3">
                         @foreach ($clubs as $club)
-                            <a href="{{ route('clubs.show', 'ps-sleman-muda') }}" class="rounded-lg border border-outline-variant bg-surface-container-low p-4 hover:border-primary hover:text-primary">
-                                <span class="material-symbols-outlined mb-3 text-3xl text-secondary">shield</span>
-                                <span class="block font-bold">{{ $club }}</span>
+                            <a href="{{ route('clubs.show', $club['slug']) }}" class="group rounded-lg border border-outline-variant bg-surface-container-low p-4 hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+                                <div class="mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface mx-auto sm:mx-0">
+                                    @if ($club['image'])
+                                        <img src="{{ $club['image'] }}" alt="{{ $club['name'] }} logo" class="h-full w-full object-cover">
+                                    @else
+                                        <span class="material-symbols-outlined text-3xl text-outline-variant transition-transform group-hover:scale-110 group-hover:text-primary">{{ $club['icon'] }}</span>
+                                    @endif
+                                </div>
+                                <span class="block font-bold text-on-surface group-hover:text-primary">{{ $club['name'] }}</span>
                             </a>
                         @endforeach
                     </div>
