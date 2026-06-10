@@ -183,14 +183,31 @@
     </section>
 
     <section id="kontak" class="fose-container py-16 md:py-20">
-        <div class="grid gap-10 md:grid-cols-2">
-            <div class="scroll-reveal">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+            <div class="scroll-reveal max-w-xl">
+                <p class="label-caps mb-3 text-secondary">Hubungi FOSE</p>
                 <h2 class="headline mb-4 text-on-surface">Kontak Cepat</h2>
-                <p class="max-w-md text-on-surface-variant">
+                <p class="text-on-surface-variant">
                     Punya informasi pertandingan, data klub, atau saran untuk pengembangan FOSE? Kirimkan pesan Anda dan tim kami akan menindaklanjuti.
                 </p>
+                <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    <a href="mailto:info@fose.id" class="flex items-center gap-3 rounded border border-outline-variant bg-surface-container-lowest p-4 text-on-surface hover:border-primary hover:text-primary">
+                        <span class="material-symbols-outlined text-secondary">mail</span>
+                        <span>
+                            <span class="label-caps block text-on-surface-variant">Email</span>
+                            <span class="font-semibold">info@fose.id</span>
+                        </span>
+                    </a>
+                    <a href="{{ route('contact.index') }}" class="flex items-center gap-3 rounded border border-outline-variant bg-surface-container-lowest p-4 text-on-surface hover:border-primary hover:text-primary">
+                        <span class="material-symbols-outlined text-secondary">arrow_forward</span>
+                        <span>
+                            <span class="label-caps block text-on-surface-variant">Halaman Kontak</span>
+                            <span class="font-semibold">Form lengkap</span>
+                        </span>
+                    </a>
+                </div>
             </div>
-            <form class="fose-card scroll-reveal rounded-lg p-8">
+            <form class="fose-card scroll-reveal w-full rounded-lg p-6 md:p-8">
                 <div class="mb-4">
                     <label class="label-caps mb-1 block text-on-surface-variant" for="name">Nama Lengkap</label>
                     <input id="name" type="text" placeholder="Masukkan nama Anda" class="w-full rounded border border-outline-variant bg-surface-container-lowest p-3 text-on-surface outline-none focus:border-primary focus:ring-4 focus:ring-primary/20">
