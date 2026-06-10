@@ -1,6 +1,6 @@
 import './bootstrap';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const revealItems = document.querySelectorAll('.scroll-reveal');
 
     if (!('IntersectionObserver' in window)) {
@@ -262,5 +262,69 @@ document.addEventListener('DOMContentLoaded', () => {
         searchInput?.addEventListener('input', applyFieldFilters);
         syncFieldFilterUI();
         applyFieldFilters();
+    }
+
+    const mapContainers = [...document.querySelectorAll('[data-map]')];
+
+    if (mapContainers.length > 0) {
+        const { default: maplibregl } = await import('maplibre-gl');
+        const tileStyle = {
+            version: 8,
+            sources: {
+                osm: {
+                    type: 'raster',
+                    tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+                    tileSize: 256,
+                    attribution: '&copy; OpenStreetMap contributors',
+                },
+            },
+            layers: [
+                {
+                    id: 'osm',
+                    type: 'raster',
+                    source: 'osm',
+                },
+            ],
+        };
+
+        mapContainers.forEach((container) => {
+            const lat = Number(container.dataset.mapLat);
+            const lng = Number(container.dataset.mapLng);
+            const zoom = Number(container.dataset.mapZoom || 15);
+            const title = container.dataset.mapTitle || 'Lokasi';
+            const subtitle = container.dataset.mapSubtitle || '';
+
+            if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+                return;
+            }
+
+            const map = new maplibregl.Map({
+                container,
+                style: tileStyle,
+                center: [lng, lat],
+                zoom,
+                attributionControl: true,
+            });
+
+            map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+
+            const popupMarkup = `
+                <div class="map-popup">
+                    <div class="map-popup-title">${title}</div>
+                    ${subtitle ? `<div class="map-popup-subtitle">${subtitle}</div>` : ''}
+                </div>
+            `;
+
+            const popup = new maplibregl.Popup({ offset: 20 }).setHTML(popupMarkup);
+
+            new maplibregl.Marker({ color: '#9e001f', scale: 1.1 })
+                .setLngLat([lng, lat])
+                .setPopup(popup)
+                .addTo(map);
+
+            map.on('load', () => {
+                popup.addTo(map);
+            });
+        });
     }
 });

@@ -97,9 +97,15 @@
                     <h3 class="text-lg font-bold text-on-surface">Stadion Tridadi</h3>
                     <p class="text-on-surface-variant">Jl. Magelang Km 10, Tridadi, Sleman</p>
                 </div>
-                <div class="flex min-h-48 flex-1 items-center justify-center overflow-hidden rounded-lg border border-outline-variant bg-surface-variant text-on-surface-variant/40">
-                    <span class="material-symbols-outlined text-7xl">map</span>
-                </div>
+                <div
+                    class="map-surface min-h-48 flex-1 overflow-hidden rounded-lg border border-outline-variant"
+                    data-map
+                    data-map-lat="-7.718356"
+                    data-map-lng="110.350295"
+                    data-map-zoom="15"
+                    data-map-title="Stadion Tridadi"
+                    data-map-subtitle="Homebase PS Sleman Muda"
+                ></div>
             </section>
         </div>
     </main>

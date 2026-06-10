@@ -129,9 +129,15 @@
 
                 <section class="fose-card scroll-reveal rounded-lg p-6">
                     <h2 class="headline mb-5 border-b border-outline-variant pb-3 text-primary">Lokasi</h2>
-                    <div class="flex min-h-72 items-center justify-center overflow-hidden rounded-lg border border-outline-variant bg-surface-variant text-on-surface-variant/40">
-                        <span class="material-symbols-outlined text-8xl">map</span>
-                    </div>
+                    <div
+                        class="map-surface overflow-hidden rounded-lg border border-outline-variant"
+                        data-map
+                        data-map-lat="-7.718356"
+                        data-map-lng="110.350295"
+                        data-map-zoom="15"
+                        data-map-title="Stadion Tridadi Sleman"
+                        data-map-subtitle="Jl. Magelang Km 10, Tridadi, Sleman"
+                    ></div>
                 </section>
             </div>
 

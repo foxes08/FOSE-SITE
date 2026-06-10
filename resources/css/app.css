@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'maplibre-gl/dist/maplibre-gl.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -161,5 +162,48 @@
     .club-filter-option.is-active .material-symbols-outlined {
         opacity: 1;
         transform: scale(1);
+    }
+
+    .map-surface {
+        min-height: 18rem;
+        background:
+            radial-gradient(circle at top left, rgba(156, 180, 254, 0.18), transparent 32%),
+            linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(240, 237, 237, 0.96));
+    }
+
+    .map-surface .maplibregl-map {
+        font-family: var(--font-sans);
+    }
+
+    .map-surface .maplibregl-ctrl-group {
+        border: 1px solid var(--color-outline-variant);
+        box-shadow: 0 10px 24px rgba(0, 35, 102, 0.12);
+    }
+
+    .map-surface .maplibregl-popup-content {
+        border: 1px solid var(--color-outline-variant);
+        border-radius: 0.5rem;
+        box-shadow: 0 14px 30px rgba(0, 35, 102, 0.18);
+        padding: 0.85rem 1rem;
+    }
+
+    .map-surface .maplibregl-popup-close-button {
+        color: var(--color-on-surface-variant);
+        padding: 0.35rem 0.55rem;
+    }
+
+    .map-popup-title {
+        font-family: var(--font-headline);
+        font-size: 1rem;
+        font-weight: 800;
+        line-height: 1.35;
+        color: var(--color-on-surface);
+    }
+
+    .map-popup-subtitle {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--color-on-surface-variant);
     }
 }
