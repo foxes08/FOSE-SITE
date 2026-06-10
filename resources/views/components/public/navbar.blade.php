@@ -9,31 +9,33 @@
     ];
 @endphp
 
-<header class="sticky top-0 z-50 border-b border-outline-variant bg-surface/95 backdrop-blur" data-mobile-nav-root>
-    <div class="fose-container flex h-20 items-center justify-between">
-        <a href="{{ route('home') }}" class="headline text-primary hover:opacity-80">FOSE</a>
+<div data-mobile-nav-root>
+    <header class="sticky top-0 z-50 border-b border-outline-variant bg-surface/95 backdrop-blur">
+        <div class="fose-container flex h-20 items-center justify-between">
+            <a href="{{ route('home') }}" class="headline text-primary hover:opacity-80">FOSE</a>
 
-        <nav class="hidden items-center gap-6 md:flex">
-            @foreach ($links as $link)
-                <a href="{{ $link['href'] }}" class="nav-link label-caps {{ $link['active'] ? 'active text-primary' : 'text-on-surface-variant hover:text-primary' }}">
-                    {{ $link['label'] }}
+            <nav class="hidden items-center gap-6 md:flex">
+                @foreach ($links as $link)
+                    <a href="{{ $link['href'] }}" class="nav-link label-caps {{ $link['active'] ? 'active text-primary' : 'text-on-surface-variant hover:text-primary' }}">
+                        {{ $link['label'] }}
+                    </a>
+                @endforeach
+            </nav>
+
+            <div class="hidden items-center gap-3 md:flex">
+                <a href="{{ route('login') }}" class="label-caps rounded border border-secondary px-4 py-2 text-secondary hover:bg-secondary hover:text-on-primary">
+                    Login
                 </a>
-            @endforeach
-        </nav>
+                <a href="{{ route('register') }}" class="label-caps rounded bg-primary px-4 py-2 text-on-primary hover:-translate-y-0.5 hover:bg-primary-container hover:shadow-md">
+                    Register
+                </a>
+            </div>
 
-        <div class="hidden items-center gap-3 md:flex">
-            <a href="{{ route('login') }}" class="label-caps rounded border border-secondary px-4 py-2 text-secondary hover:bg-secondary hover:text-on-primary">
-                Login
-            </a>
-            <a href="{{ route('register') }}" class="label-caps rounded bg-primary px-4 py-2 text-on-primary hover:-translate-y-0.5 hover:bg-primary-container hover:shadow-md">
-                Register
-            </a>
+            <button class="text-on-surface hover:text-primary md:hidden" type="button" aria-label="Buka menu navigasi" data-mobile-nav-toggle aria-expanded="false" aria-controls="mobile-nav-panel">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
         </div>
-
-        <button class="text-on-surface hover:text-primary md:hidden" type="button" aria-label="Buka menu navigasi" data-mobile-nav-toggle aria-expanded="false" aria-controls="mobile-nav-panel">
-            <span class="material-symbols-outlined">menu</span>
-        </button>
-    </div>
+    </header>
 
     <div class="mobile-nav-overlay fixed inset-0 z-[60] hidden md:hidden" data-mobile-nav-overlay>
         <button class="absolute inset-0 bg-[#20060c]/55 backdrop-blur-sm" type="button" aria-label="Tutup menu navigasi" data-mobile-nav-close></button>
@@ -77,4 +79,4 @@
             </div>
         </div>
     </div>
-</header>
+</div>
