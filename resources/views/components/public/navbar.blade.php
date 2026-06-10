@@ -2,7 +2,7 @@
     $links = [
         ['label' => 'Home', 'href' => route('home'), 'active' => request()->routeIs('home')],
         ['label' => 'Berita', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
-        ['label' => 'Klub', 'href' => route('home').'#klub', 'active' => false],
+        ['label' => 'Klub', 'href' => route('clubs.index'), 'active' => request()->routeIs('clubs.*')],
         ['label' => 'Lapangan', 'href' => route('home').'#lapangan', 'active' => false],
         ['label' => 'Testimoni', 'href' => route('home').'#testimoni', 'active' => false],
         ['label' => 'Kontak', 'href' => route('home').'#kontak', 'active' => false],

@@ -1,0 +1,71 @@
+@extends('layouts.public')
+
+@section('title', 'Klub - Football of Sleman')
+@section('description', 'Direktori klub dan SSB sepak bola Kabupaten Sleman.')
+
+@php
+    $clubs = [
+        ['slug' => 'ps-sleman-muda', 'name' => 'Sleman United', 'district' => 'Depok', 'icon' => 'sports_soccer', 'image' => 'https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=500&q=80'],
+        ['slug' => 'godean-fc', 'name' => 'Godean FC', 'district' => 'Godean', 'icon' => 'shield', 'image' => 'https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=500&q=80'],
+        ['slug' => 'putra-merapi', 'name' => 'Putra Merapi', 'district' => 'Pakem', 'icon' => 'sports_soccer', 'image' => 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=500&q=80'],
+        ['slug' => 'gamping-raya', 'name' => 'Gamping Raya', 'district' => 'Gamping', 'icon' => 'shield', 'image' => 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=500&q=80'],
+        ['slug' => 'kalasan-muda', 'name' => 'Kalasan Muda', 'district' => 'Kalasan', 'icon' => 'sports_soccer', 'image' => null],
+        ['slug' => 'ngaglik-fc', 'name' => 'Ngaglik FC', 'district' => 'Ngaglik', 'icon' => 'shield', 'image' => null],
+        ['slug' => 'seyegan-boys', 'name' => 'Seyegan Boys', 'district' => 'Seyegan', 'icon' => 'groups', 'image' => null],
+        ['slug' => 'prambanan-city', 'name' => 'Prambanan City', 'district' => 'Prambanan', 'icon' => 'military_tech', 'image' => null],
+    ];
+@endphp
+
+@section('content')
+    <section class="fose-container min-h-screen py-16 md:py-20">
+        <div class="scroll-reveal mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+                <p class="label-caps mb-4 text-secondary">Direktori FOSE</p>
+                <h1 class="display-title mb-3 text-on-surface">Klub Anggota</h1>
+                <p class="max-w-2xl text-lg leading-8 text-on-surface-variant">
+                    Jelajahi direktori resmi klub-klub sepak bola yang bernaung di bawah Football of Sleman. Temukan tim berdasarkan wilayah kecamatan.
+                </p>
+            </div>
+            <div class="relative w-full md:w-80">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input type="text" placeholder="Cari nama klub atau kecamatan..." class="w-full rounded border border-outline-variant bg-surface-container-lowest py-3 pl-10 pr-4 text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+        </div>
+
+        <div class="mb-8 flex flex-wrap gap-3">
+            @foreach (['All Districts', 'Depok', 'Mlati', 'Godean', 'Ngaglik'] as $district)
+                <button type="button" class="label-caps rounded border border-outline-variant px-4 py-2 text-on-surface-variant hover:border-primary hover:text-primary {{ $loop->first ? 'bg-primary text-on-primary hover:text-on-primary' : '' }}">
+                    {{ $district }}
+                </button>
+            @endforeach
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+            @foreach ($clubs as $club)
+                <a href="{{ route('clubs.show', $club['slug']) }}" class="fose-card scroll-reveal group flex flex-col items-center rounded-lg p-6 text-center hover:-translate-y-1 hover:border-primary hover:shadow-lg">
+                    <div class="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface-container">
+                        @if ($club['image'])
+                            <img src="{{ $club['image'] }}" alt="{{ $club['name'] }} logo" class="h-full w-full object-cover">
+                        @else
+                            <span class="material-symbols-outlined text-4xl text-outline-variant transition-transform group-hover:scale-110 group-hover:text-primary">{{ $club['icon'] }}</span>
+                        @endif
+                    </div>
+                    <h2 class="font-bold text-on-surface group-hover:text-primary">{{ $club['name'] }}</h2>
+                    <p class="label-caps mt-2 text-on-surface-variant">Kec. {{ $club['district'] }}</p>
+                </a>
+            @endforeach
+        </div>
+
+        <nav class="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
+            <button class="flex h-10 w-10 items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary" type="button">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            @foreach ([1, 2, 3] as $page)
+                <button class="label-caps flex h-10 w-10 items-center justify-center rounded {{ $page === 1 ? 'bg-primary text-on-primary' : 'border border-outline-variant text-on-surface hover:border-primary hover:text-primary' }}" type="button">{{ $page }}</button>
+            @endforeach
+            <button class="flex h-10 w-10 items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary" type="button">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+        </nav>
+    </section>
+@endsection

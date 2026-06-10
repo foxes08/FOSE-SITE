@@ -109,20 +109,20 @@
                     <h2 class="headline mb-2 text-on-surface">Klub Terbaru</h2>
                     <p class="text-on-surface-variant">Klub-klub yang baru bergabung di ekosistem FOSE.</p>
                 </div>
-                <a href="#" class="label-caps hidden items-center gap-1 text-secondary hover:text-primary md:flex">
+                <a href="{{ route('clubs.index') }}" class="label-caps hidden items-center gap-1 text-secondary hover:text-primary md:flex">
                     Lihat Semua <span class="material-symbols-outlined text-base">arrow_forward</span>
                 </a>
             </div>
 
             <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
                 @foreach ($clubs as $club)
-                    <div class="fose-card scroll-reveal group rounded-lg p-6 text-center hover:-translate-y-1 hover:border-primary hover:shadow-lg">
+                    <a href="{{ route('clubs.show', 'ps-sleman-muda') }}" class="fose-card scroll-reveal group block rounded-lg p-6 text-center hover:-translate-y-1 hover:border-primary hover:shadow-lg">
                         <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-surface-container-high text-primary group-hover:bg-primary/10">
                             <span class="material-symbols-outlined text-4xl transition-transform group-hover:scale-110">{{ $club['icon'] }}</span>
                         </div>
                         <h3 class="font-bold text-on-surface group-hover:text-primary">{{ $club['name'] }}</h3>
                         <p class="text-sm text-on-surface-variant">{{ $club['district'] }}</p>
-                    </div>
+                    </a>
                 @endforeach
             </div>
         </div>

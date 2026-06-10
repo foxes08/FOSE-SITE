@@ -21,3 +21,11 @@ Route::get('/berita', function () {
 Route::get('/berita/{slug}', function (string $slug) {
     return view('pages.news.show', ['slug' => $slug]);
 })->name('news.show');
+
+Route::get('/klub', function () {
+    return view('pages.clubs.index');
+})->name('clubs.index');
+
+Route::get('/klub/{slug}', function (string $slug) {
+    return view('pages.clubs.show', ['slug' => $slug]);
+})->name('clubs.show');
