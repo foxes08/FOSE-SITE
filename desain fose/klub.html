@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FOSE - Klub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fcf9f8",
+                        "tertiary-container": "#636565",
+                        "on-secondary-container": "#2a4486",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#eae7e7",
+                        "tertiary": "#4b4d4d",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "secondary-container": "#9cb4fe",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "primary-container": "#c8102e",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary-container": "#e2e3e3",
+                        "background": "#fcf9f8",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-container": "#ffdad8",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#bf0229",
+                        "on-secondary-fixed": "#00174a",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary": "#ffffff",
+                        "primary": "#9e001f",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#2a4386",
+                        "inverse-primary": "#ffb3b1",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-primary-fixed": "#410007",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "outline-variant": "#e5bdbb",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-surface-variant": "#5c403f",
+                        "surface-container": "#f0eded",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed-variant": "#92001c",
+                        "primary-fixed": "#ffdad8",
+                        "secondary": "#435b9f",
+                        "outline": "#906f6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "section-gap": "64px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 35, 102, 0.08);
+        }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } } @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } } .animate-fade-in-up { opacity: 0; animation: fadeInUp 0.6s ease-out forwards; } .shimmer-effect { background: linear-gradient(90deg, #f0eded 25%, #fcf9f8 50%, #f0eded 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; } @media (prefers-reduced-motion: reduce) { .animate-fade-in-up { animation: none; opacity: 1; } .hover\:scale-102:hover { transform: none; } }</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="bg-surface border-b border-outline-variant docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-gutter">
+<a class="text-headline-md font-headline-md font-extrabold text-primary" href="#">FOSE</a>
+<div class="hidden md:flex items-center gap-6 ml-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Berita</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold opacity-80 transition-opacity text-label-caps font-label-caps" href="#">Klub</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Lapangan</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Testimoni</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-caps font-label-caps" href="#">Kontak</a>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<button class="text-primary border border-primary px-4 py-2 rounded text-label-caps font-label-caps hover:bg-primary/5 transition-colors">Login</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded text-label-caps font-label-caps hover:bg-primary/90 transition-colors">Register</button>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap min-h-screen">
+<!-- Header & Search -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+<div>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-on-surface mb-2">Klub Anggota</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">Jelajahi direktori resmi klub-klub sepak bola yang bernaung di bawah Football of Sleman. Temukan tim berdasarkan wilayah kecamatan.</p>
+</div>
+<div class="relative w-full md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded focus:border-primary focus:border-2 focus:ring-0 focus:outline-none transition-all text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/20" placeholder="Cari nama klub atau kecamatan..." type="text"/>
+</div>
+</div>
+<!-- Clubs Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col items-center text-center card-shadow hover:-translate-y-1 transition-transform duration-300 cursor-pointer group animate-fade-in-up hover:scale-102 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 overflow-hidden border border-outline-variant">
+<img alt="Club Logo" class="w-full h-full object-cover" data-alt="A clean, modern geometric logo design for a corporate athletic team. The logo features a stylized eagle in a bold red and blue color palette, set against a pristine white background. The aesthetic is flat, high-contrast, and professional, avoiding any grungy or messy textures. The lighting is even and flat, emphasizing the vector-like precision of the graphic design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALg45dSK6dmxGIMaOQTgs0tgSQCJg7Grq7azcSuCli_enJHCkG3vxXxa4OqjywLHdqVU8PbavLrvv4g9nljG55iSEaT4nK5NKZFflQUyBjT_DY43KQNZpu9TnzvpVmZIm9XnvC5ZUEb-qw62LedX8CbISFt4TFRNColwFM68lYQuwbSi6YX7LEu-ThjSiT7OIbFU3ttVphsEWM0Yq7QayMAk4sTya4hykOWWbRp2QPO1F7lLUIMII8OEou7nyrVlIqVBhg1wgozEY"/>
+</div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-surface group-hover:text-primary transition-colors">Sleman United</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-2">Kec. Depok</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col items-center text-center card-shadow hover:-translate-y-1 transition-transform duration-300 cursor-pointer group animate-fade-in-up hover:scale-102 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 overflow-hidden border border-outline-variant">
+<img alt="Club Logo" class="w-full h-full object-cover" data-alt="A minimalist and authoritative sports crest logo featuring a stylized lion's head. The color scheme relies strictly on deep royal blue and stark white. The design is highly structured, suitable for a professional football club's identity. The image is a clean graphic with no background distractions, perfectly lit to show the sharp edges of the vector art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwipb5dq2Go9fSYS4OrWx_ybtMZ8LmVpNfeAbe-fVb5ipgXwezIcqCOZSbpr76ddwifWpWqi9yWuRJMWswPLygCa89m2YkdvlahG8CIC4-NTsdpQej79XZgPkMzr75jcrVQs4ZSqaapg_GOOLA1z5xh-zAzAmir5nTZP5pWkmO1Gw4SgdcHsb9A6JoUP8zFgjvu1GG0pUGi5JvoD41ZwsVOjjy7PRuTnr2ETHjCOepYIuRw4zdgoO8iTlr2Emjf0oEHni08ztGCzU"/>
+</div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-surface group-hover:text-primary transition-colors">Bantul FC</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-2">Kec. Mlati</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col items-center text-center card-shadow hover:-translate-y-1 transition-transform duration-300 cursor-pointer group animate-fade-in-up hover:scale-102 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 overflow-hidden border border-outline-variant">
+<img alt="Club Logo" class="w-full h-full object-cover" data-alt="A modern, abstract sports logo utilizing sharp geometric lines to form the letters 'PS'. The color palette features a dark slate grey and a vibrant red accent. The design is clean, editorial, and sophisticated, reflecting a modern corporate athletic brand. The background is pure white, with no shadows or lighting artifacts, ensuring maximum legibility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhxxPwywoGbvqS5_FsXatLQR1y-YY-w0H0lgF5qfkb9kP8eBcK-k-7IfiRNV5eAiAY9Yb-sRG-CVZvC2AAaMhhT4lOU3gt6_vRkozKTfn9WFZn42cIfuoLrpx_ML_5w8FCApvF33RJslL2vWmsGq18MamvnChj00lRpmtgUMTwM8L9BP-O0A9fu_aHxKVSlG491QzGUn0P5WpQEjidS4GlZMzFs-wX89Wqq5Vzw_NEwirv_FrNxCTmg2T9BbzY6M4kniXHXz6jhi8"/>
+</div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-surface group-hover:text-primary transition-colors">Putra Merapi</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-2">Kec. Pakem</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col items-center text-center card-shadow hover:-translate-y-1 transition-transform duration-300 cursor-pointer group animate-fade-in-up hover:scale-102 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 overflow-hidden border border-outline-variant">
+<img alt="Club Logo" class="w-full h-full object-cover" data-alt="A classic shield-style sports emblem updated with modern, flat design principles. It features a simple football icon intersected by a diagonal stripe in royal blue and grey. The overall aesthetic is clean athleticism, avoiding complex gradients. The crest sits centrally on a white background, lit evenly as a graphic asset." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlyuHzIdcg7q8gXArppJfAo2rC3x6qIlv-a06jUyBBsqO9Jyh9cc0JOxriUf8U69rydicuL4vm1Z_tIs5Ysr2ExN5ZXe8hZ-oqjGZtgc4Haz4bxUQ0_vgVUEfTGUQn9LozVdyYcjj2cBhigs6N2b_ZAete3OtFrSs5unWSQypvM_NVKRcdnJ55r2FMP0eIYvVg33nGt-h1o7s0PLVVAIu3uQ8SgGnxeOlIai_cGqImbevEoWcOT3Adk31P3KdW6mx1k5GLrLL_PHA"/>
+</div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-surface group-hover:text-primary transition-colors">Gamping Raya</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-2">Kec. Gamping</p>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col items-center text-center card-shadow hover:-translate-y-1 transition-transform duration-300 cursor-pointer group animate-fade-in-up hover:scale-102 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 overflow-hidden border border-outline-variant shimmer-effect">
+<span class="material-symbols-outlined text-4xl text-outline-variant">sports_soccer</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-surface group-hover:text-primary transition-colors">Kalasan Muda</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-2">Kec. Kalasan</p>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col items-center text-center card-shadow hover:-translate-y-1 transition-transform duration-300 cursor-pointer group animate-fade-in-up hover:scale-102 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 overflow-hidden border border-outline-variant shimmer-effect">
+<span class="material-symbols-outlined text-4xl text-outline-variant">shield</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-surface group-hover:text-primary transition-colors">Ngaglik FC</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-2">Kec. Ngaglik</p>
+</div>
+<!-- Card 7 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col items-center text-center card-shadow hover:-translate-y-1 transition-transform duration-300 cursor-pointer group animate-fade-in-up hover:scale-102 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 overflow-hidden border border-outline-variant shimmer-effect">
+<span class="material-symbols-outlined text-4xl text-outline-variant">sports_soccer</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-surface group-hover:text-primary transition-colors">Seyegan Boys</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-2">Kec. Seyegan</p>
+</div>
+<!-- Card 8 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col items-center text-center card-shadow hover:-translate-y-1 transition-transform duration-300 cursor-pointer group animate-fade-in-up hover:scale-102 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 overflow-hidden border border-outline-variant shimmer-effect">
+<span class="material-symbols-outlined text-4xl text-outline-variant">shield</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-bold text-on-surface group-hover:text-primary transition-colors">Prambanan City</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-2">Kec. Prambanan</p>
+</div>
+</div>
+<!-- Pagination (Minimalist) -->
+<div class="flex justify-center items-center mt-12 gap-2">
+<button class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:border-primary hover:text-primary transition-colors transition-all duration-200 active:scale-95 hover:bg-primary/5">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded bg-primary text-on-primary font-label-caps text-label-caps flex items-center justify-center transition-all duration-200 active:scale-95 hover:bg-primary/5">1</button>
+<button class="w-10 h-10 rounded border border-outline-variant text-on-surface font-label-caps text-label-caps flex items-center justify-center hover:border-primary hover:text-primary transition-colors transition-all duration-200 active:scale-95 hover:bg-primary/5">2</button>
+<button class="w-10 h-10 rounded border border-outline-variant text-on-surface font-label-caps text-label-caps flex items-center justify-center hover:border-primary hover:text-primary transition-colors transition-all duration-200 active:scale-95 hover:bg-primary/5">3</button>
+<button class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:border-primary hover:text-primary transition-colors transition-all duration-200 active:scale-95 hover:bg-primary/5">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant full-width">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<!-- Brand -->
+<div class="flex flex-col gap-4">
+<a class="text-headline-md font-headline-md font-extrabold text-primary focus:outline-none focus:ring-2 focus:ring-primary" href="#">FOSE</a>
+<p class="text-body-md font-body-md text-on-surface">© 2024 Football of Sleman (FOSE). All rights reserved.</p>
+</div>
+<!-- Links 1 -->
+<div class="flex flex-col gap-2">
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary w-fit" href="#">Home</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary w-fit" href="#">Berita</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary w-fit" href="#">Klub</a>
+</div>
+<!-- Links 2 -->
+<div class="flex flex-col gap-2">
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary w-fit" href="#">Lapangan</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary w-fit" href="#">Testimoni</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary w-fit" href="#">Kontak</a>
+</div>
+<!-- Legal -->
+<div class="flex flex-col gap-2">
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary w-fit" href="#">Privacy Policy</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary w-fit" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>const observerOptions = { threshold: 0.1 }; const observer = new IntersectionObserver((entries) => { entries.forEach((entry, index) => { if (entry.isIntersecting) { entry.target.style.animationDelay = `${(index % 4) * 0.1}s`; entry.target.classList.add('animate-fade-in-up'); observer.unobserve(entry.target); } }); }, observerOptions); document.querySelectorAll('.grid > div.cursor-pointer').forEach(card => { card.classList.remove('animate-fade-in-up'); card.style.opacity = '0'; observer.observe(card); });</script></body></html>

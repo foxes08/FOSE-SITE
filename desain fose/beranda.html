@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="id" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Football of Sleman (FOSE)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fcf9f8",
+                        "tertiary-container": "#636565",
+                        "on-secondary-container": "#2a4486",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#eae7e7",
+                        "tertiary": "#4b4d4d",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "secondary-container": "#9cb4fe",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "primary-container": "#c8102e",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary-container": "#e2e3e3",
+                        "background": "#fcf9f8",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-container": "#ffdad8",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#bf0229",
+                        "on-secondary-fixed": "#00174a",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary": "#ffffff",
+                        "primary": "#9e001f",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#2a4386",
+                        "inverse-primary": "#ffb3b1",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-primary-fixed": "#410007",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "outline-variant": "#e5bdbb",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-surface-variant": "#5c403f",
+                        "surface-container": "#f0eded",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed-variant": "#92001c",
+                        "primary-fixed": "#ffdad8",
+                        "secondary": "#435b9f",
+                        "outline": "#906f6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "section-gap": "64px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-subtle {
+            box-shadow: 0 4px 20px rgba(0, 35, 102, 0.08);
+        }
+        
+        /* Entrance Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        
+        /* Scroll Reveals */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+        .stagger-4 { transition-delay: 400ms; }
+
+        /* Navbar Underline Transition */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: theme('colors.primary');
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-tertiary w-full sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity" href="#">FOSE</a>
+<nav class="hidden md:flex gap-gutter">
+<a class="text-label-caps font-label-caps text-primary dark:text-inverse-primary nav-link active font-bold" href="#">Home</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors nav-link" href="#">Berita</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors nav-link" href="#">Klub</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors nav-link" href="#">Lapangan</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors nav-link" href="#">Testimoni</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors nav-link" href="#">Kontak</a>
+</nav>
+<div class="hidden md:flex items-center gap-4">
+<button class="text-label-caps font-label-caps text-secondary border border-secondary px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-primary hover:bg-secondary hover:text-on-secondary transition-all duration-300">Login</button>
+<button class="text-label-caps font-label-caps text-on-primary bg-primary px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-primary hover:bg-surface-tint hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">Register</button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface p-2 focus:outline-none hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative w-full h-[600px] flex items-center justify-center bg-surface-container-highest overflow-hidden">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-[10s] hover:scale-105" data-alt="A dynamic, high-action shot of local amateur football players competing intensely on a well-maintained grass field during a sunny afternoon. The scene is brightly lit with natural sunlight, capturing the sweat, motion, and passion of the sport. The aesthetic is clean, athletic, and modern, using a balanced color palette dominated by vibrant greens of the pitch, crisp whites, and deep royal blues of the uniforms. The composition emphasizes team spirit and competitive energy within a community setting." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBU3Im3r7GySY7RVITrJLFCTkVjfGSYI28heq-A3SYNk8jh5iXl-qRMhG30VQqNsbhocp8ZRyEW_4OrmewMRwBTHOn-D5Q3AXc_Jrk7cQDxWlqxEY3ph9opfXtlMAjDvss0QYcfQR05D9vqARQ9Mr-GhQ_DYygS66906ex1CukW6CTalwVtCNgRHno3bn7D2STXCxqC_Y2YUw1UNE2h8wPq7tM-FtNqj33hVPZxTpQTSRv-Qg4NwxvohZhcY4FHhd-F562foa8OpSc");'>
+<div class="absolute inset-0 bg-gradient-to-r from-background/90 to-background/40"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full">
+<div class="max-w-2xl">
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-primary mb-6 animate-fade-in-up">Bangkitkan Semangat Sepak Bola Sleman</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-8 animate-fade-in-up delay-100">Platform resmi untuk berita, statistik, dan komunitas Football of Sleman. Bergabunglah dengan ribuan penggemar lainnya.</p>
+<div class="flex gap-4 animate-fade-in-up delay-200">
+<button class="text-label-caps font-label-caps text-on-primary bg-primary px-8 py-3 rounded focus:outline-none focus:ring-2 focus:ring-primary hover:bg-surface-tint hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">Jelajahi Sekarang</button>
+<button class="text-label-caps font-label-caps text-secondary border border-secondary bg-surface/50 backdrop-blur-sm px-8 py-3 rounded focus:outline-none focus:ring-2 focus:ring-primary hover:bg-secondary hover:text-on-secondary hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">Lihat Jadwal</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Berita Terbaru -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-8 scroll-reveal">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2">Berita Terbaru</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Update terkini dari lapangan Sleman.</p>
+</div>
+<a class="text-label-caps font-label-caps text-secondary hover:text-primary transition-colors flex items-center gap-1 hidden md:flex group" href="#">
+                    Lihat Semua <span class="material-symbols-outlined text-[16px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<article class="scroll-reveal stagger-1 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-subtle hover:shadow-lg hover:-translate-y-1 hover:scale-[1.02] cursor-pointer focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all duration-300 group">
+<div class="h-48 bg-surface-container-high overflow-hidden">
+<img alt="News Image 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A close-up, premium shot of a pristine football resting on fresh, bright green turf before a match. The lighting is crisp and modern, highlighting the texture of the ball and the blades of grass. The color palette emphasizes clean whites, deep greens, and subtle shadows, conveying a sense of anticipation and professional sportsmanship within a clean athletic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8L4KZOmSc41gpcPxQxWjZjo_8xt9d-I5AIBKYCnwIKaLC293jeJ6cPQdS_IhKWdYmaK7z0gnbz9inIwGdsqIQ_9yLLfM3FXC6uwGGsLsrfUfbLAhaNUvlufCnMDLCBfTG74YOFLmefewQVFtTfpzGBcDoLxrcg8F0IRjMR3UqhH6P3iSJlEqQqVH1Erca4Tt7AWECxELIefnVbIwv4E5ZZsXPQ1tg-ABucZ_eC3iBSePxJpmydebBzqVbQ-YnYGPghVPlblcHmWk"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-[10px] font-label-caps text-on-primary bg-primary px-2 py-1 rounded">MATCH REPORT</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">2 JAM LALU</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface mb-2 group-hover:text-primary transition-colors">Derby Sleman Berakhir Imbang 1-1 dalam Laga Sengit</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-2">Pertandingan yang ditunggu-tunggu antara dua rival sekota berakhir tanpa pemenang setelah drama 90 menit.</p>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="scroll-reveal stagger-2 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-subtle hover:shadow-lg hover:-translate-y-1 hover:scale-[1.02] cursor-pointer focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all duration-300 group">
+<div class="h-48 bg-surface-container-high overflow-hidden">
+<img alt="News Image 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A dynamic, high-contrast photograph capturing a local football team manager enthusiastically instructing players from the sidelines. The scene is brightly lit, emphasizing the manager's expressive gestures against the blurred background of the pitch. The aesthetic aligns with modern corporate athletics, utilizing clean tones of white, royal blue accents, and deep shadows to convey authoritative leadership and active sports management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALufzlo4EE-0GEyxXTs2e0iYoQR7_K2ALrdQIIS8y2VQ9iFmiy5EvbnqDqBZWX8LCEBbK6anQGEUIrtyrpAn8LyFtyobVWNachNjMBJ7_Dof6Nm_ppzC8UCbVhxRuPKBrdIBIdcJYrK_59kpi483ekybxWq0p5JqORJZdRSB-_cxzKLxw3hy2qQ3FUaMYexa3tmHE792M50mvNV2X8q0SpakU6CLOKD53RasL2CQ81dPXFx_DKXkqKzng9RPwrqlyILo33e2zGrFA"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-[10px] font-label-caps text-secondary bg-surface-container px-2 py-1 rounded border border-outline-variant">TRANSFER</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">5 JAM LALU</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface mb-2 group-hover:text-primary transition-colors">Bursa Transfer Lokal Mulai Memanas Menjelang Putaran Kedua</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-2">Beberapa klub elit mulai melakukan pergerakan strategis untuk memperkuat skuad mereka.</p>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="scroll-reveal stagger-3 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-subtle hover:shadow-lg hover:-translate-y-1 hover:scale-[1.02] cursor-pointer focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all duration-300 group">
+<div class="h-48 bg-surface-container-high overflow-hidden">
+<img alt="News Image 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="An expansive, wide-angle shot of an empty, well-maintained amateur football stadium under a clear blue sky. The pristine green pitch contrasts sharply with the clean, minimalist white seating areas. The lighting is bright and even, highlighting the structured geometry of the sports facility. The overall mood is serene yet imposing, perfectly matching a clean, modern athletic editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Y5044Iu3toQxTI2i0qaIgfRkQe04VIYLGfGmcRfUHF2ZC4ht5mqc0ttKhI9ZJhMH8cmHk_F5FlsS3enchQ0RRbZ7ZJsB0W3dz7A2fnZx84ThSpQhe2VlXl1sYawGMXmqXTHEhGa4VU01Hi91mcTeKKbdnFj_u4Eg806ITCP1oFpoyt6L3aIxPrpOzleZpN4brfN_OuooXyxyy-P08LIRg6iKIiW4DMWxN-qbPVzJojTncrx3MsPWkNWdg3fsohKcfZeUf2GzRT4"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-[10px] font-label-caps text-secondary bg-surface-container px-2 py-1 rounded border border-outline-variant">FASILITAS</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">1 HARI LALU</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface mb-2 group-hover:text-primary transition-colors">Renovasi Lapangan Utama Selesai Sesuai Target</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-2">Fasilitas baru siap digunakan untuk menyambut turnamen besar bulan depan dengan standar yang ditingkatkan.</p>
+</div>
+</article>
+</div>
+<div class="mt-6 text-center md:hidden scroll-reveal">
+<a class="text-label-caps font-label-caps text-secondary border border-secondary px-6 py-2 rounded inline-flex items-center gap-2 hover:bg-secondary hover:text-on-secondary transition-colors" href="#">
+                    Lihat Semua <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</section><section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-surface-container-low">
+<div class="flex justify-between items-end mb-8 scroll-reveal">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2">Klub Terbaru</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Klub-klub yang baru bergabung di ekosistem FOSE.</p>
+</div>
+<a class="text-label-caps font-label-caps text-secondary hover:text-primary transition-colors flex items-center gap-1 hidden md:flex group" href="#">
+      Lihat Semua <span class="material-symbols-outlined text-[16px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="scroll-reveal stagger-1 bg-surface-container-lowest p-6 rounded-lg border border-outline-variant text-center hover:shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-primary transition-all duration-300 cursor-pointer group">
+<div class="w-20 h-20 mx-auto mb-4 bg-surface-container-high rounded-full flex items-center justify-center overflow-hidden group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">sports_soccer</span>
+</div>
+<h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Sleman United</h3>
+<p class="text-sm text-on-surface-variant">Depok</p>
+</div>
+<div class="scroll-reveal stagger-2 bg-surface-container-lowest p-6 rounded-lg border border-outline-variant text-center hover:shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-primary transition-all duration-300 cursor-pointer group">
+<div class="w-20 h-20 mx-auto mb-4 bg-surface-container-high rounded-full flex items-center justify-center overflow-hidden group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">shield</span>
+</div>
+<h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Godean FC</h3>
+<p class="text-sm text-on-surface-variant">Godean</p>
+</div>
+<div class="scroll-reveal stagger-3 bg-surface-container-lowest p-6 rounded-lg border border-outline-variant text-center hover:shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-primary transition-all duration-300 cursor-pointer group">
+<div class="w-20 h-20 mx-auto mb-4 bg-surface-container-high rounded-full flex items-center justify-center overflow-hidden group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">groups</span>
+</div>
+<h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Mlati Putra</h3>
+<p class="text-sm text-on-surface-variant">Mlati</p>
+</div>
+<div class="scroll-reveal stagger-4 bg-surface-container-lowest p-6 rounded-lg border border-outline-variant text-center hover:shadow-lg hover:-translate-y-1 hover:scale-105 hover:border-primary transition-all duration-300 cursor-pointer group">
+<div class="w-20 h-20 mx-auto mb-4 bg-surface-container-high rounded-full flex items-center justify-center overflow-hidden group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">military_tech</span>
+</div>
+<h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Kalasan City</h3>
+<p class="text-sm text-on-surface-variant">Kalasan</p>
+</div>
+</div>
+</section><section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-8 scroll-reveal">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2">Lapangan Terbaru</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Fasilitas olahraga terbaik di sekitar Anda.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="scroll-reveal stagger-1 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-lg hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 group cursor-pointer">
+<div class="h-48 bg-surface-container-high relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center text-on-surface-variant/20 group-hover:scale-110 transition-transform duration-500"><span class="material-symbols-outlined text-6xl">image</span></div>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">Stadion Mini Seyegan</h3>
+<p class="text-sm text-on-surface-variant mb-4">Seyegan, Sleman</p>
+<button class="w-full py-2 border border-primary text-primary font-label-caps rounded hover:bg-primary hover:text-on-primary transition-all duration-300">Lihat Detail</button>
+</div>
+</div>
+<div class="scroll-reveal stagger-2 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-lg hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 group cursor-pointer">
+<div class="h-48 bg-surface-container-high relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center text-on-surface-variant/20 group-hover:scale-110 transition-transform duration-500"><span class="material-symbols-outlined text-6xl">image</span></div>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">Lapangan Tridadi</h3>
+<p class="text-sm text-on-surface-variant mb-4">Sleman, Sleman</p>
+<button class="w-full py-2 border border-primary text-primary font-label-caps rounded hover:bg-primary hover:text-on-primary transition-all duration-300">Lihat Detail</button>
+</div>
+</div>
+<div class="scroll-reveal stagger-3 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-lg hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 group cursor-pointer">
+<div class="h-48 bg-surface-container-high relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center text-on-surface-variant/20 group-hover:scale-110 transition-transform duration-500"><span class="material-symbols-outlined text-6xl">image</span></div>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">Lapangan Gayam</h3>
+<p class="text-sm text-on-surface-variant mb-4">Gamping, Sleman</p>
+<button class="w-full py-2 border border-primary text-primary font-label-caps rounded hover:bg-primary hover:text-on-primary transition-all duration-300">Lihat Detail</button>
+</div>
+</div>
+</div>
+</section><section class="py-section-gap bg-surface-container-highest">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-8 text-center scroll-reveal">Apa Kata Komunitas</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="scroll-reveal stagger-1 bg-surface-container-lowest p-6 rounded-lg shadow-subtle hover:shadow-lg hover:-translate-y-1 hover:scale-105 transition-all duration-300">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-6 italic">"FOSE sangat membantu kami dalam mencari lawan tanding dan memantau perkembangan liga lokal."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">A</div>
+<div>
+<p class="font-bold text-on-surface">Andi Wijaya</p>
+<p class="text-xs text-on-surface-variant">Pelatih Sleman United</p>
+</div>
+</div>
+</div>
+<div class="scroll-reveal stagger-2 bg-surface-container-lowest p-6 rounded-lg shadow-subtle hover:shadow-lg hover:-translate-y-1 hover:scale-105 transition-all duration-300">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-6 italic">"Informasi lapangan sangat akurat. Booking jadi jauh lebih mudah lewat platform ini."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">B</div>
+<div>
+<p class="font-bold text-on-surface">Budi Santoso</p>
+<p class="text-xs text-on-surface-variant">Pemain Amatir</p>
+</div>
+</div>
+</div>
+<div class="scroll-reveal stagger-3 bg-surface-container-lowest p-6 rounded-lg shadow-subtle hover:shadow-lg hover:-translate-y-1 hover:scale-105 transition-all duration-300">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-6 italic">"Berita sepak bola Sleman jadi lebih terpusat. Sangat informatif untuk penggemar lokal."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">C</div>
+<div>
+<p class="font-bold text-on-surface">Citra Lestari</p>
+<p class="text-xs text-on-surface-variant">Penggemar Sepak Bola</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto scroll-reveal">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4">Kontak Cepat</h2>
+<div class="space-y-4">
+</div>
+</div>
+<div class="bg-surface-container p-8 rounded-lg">
+<form class="space-y-4">
+<div>
+<label class="block text-xs font-label-caps text-on-surface-variant mb-1">NAMA LENGKAP</label>
+<input class="w-full p-3 rounded border border-outline-variant focus:ring-4 focus:ring-primary/20 focus:border-primary focus:outline-none bg-surface-container-lowest transition-all duration-300 shadow-sm" placeholder="Masukkan nama Anda" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-label-caps text-on-surface-variant mb-1">PESAN</label>
+<textarea class="w-full p-3 rounded border border-outline-variant focus:ring-4 focus:ring-primary/20 focus:border-primary focus:outline-none bg-surface-container-lowest h-32 transition-all duration-300 shadow-sm" placeholder="Apa yang bisa kami bantu?"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded font-label-caps hover:bg-surface-tint hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300" type="submit">Kirim Pesan</button>
+</form>
+</div>
+</div>
+</section><footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed mb-4 inline-block hover:opacity-80 transition-opacity" href="#">FOSE</a>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 max-w-sm">Football of Sleman - Mengawal semangat dan prestasi sepak bola di Bumi Sembada. Media independen untuk komunitas lokal.</p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#"><span class="material-symbols-outlined">language</span></a>
+<a class="text-on-surface-variant hover:text-primary hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+<div>
+<h4 class="text-label-caps font-label-caps text-on-surface mb-4 font-bold">NAVIGASI</h4>
+<ul class="space-y-3">
+<li class=""><a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded inline-block" href="#">Home</a></li>
+<li class=""><a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded inline-block" href="#">Berita</a></li>
+<li class=""><a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded inline-block" href="#">Klub</a></li>
+<li class=""><a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded inline-block" href="#">Lapangan</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-label-caps font-label-caps text-on-surface mb-4 font-bold">INFORMASI</h4>
+<ul class="space-y-3">
+<li class=""><a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded inline-block" href="#">Testimoni</a></li>
+<li class=""><a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded inline-block" href="#">Kontak</a></li>
+<li class=""><a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded inline-block" href="#">Privacy Policy</a></li>
+<li class=""><a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded inline-block" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-outline-variant/50 px-margin-mobile md:px-margin-desktop py-6 text-center md:text-left">
+<div class="max-w-container-max mx-auto text-body-md font-body-md text-on-surface-variant text-sm">
+                © 2024 Football of Sleman (FOSE). All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+</body></html>

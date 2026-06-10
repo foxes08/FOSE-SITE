@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register - Football of Sleman</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb3b1",
+                        "primary-container": "#c8102e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#313030",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#5c403f",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#2a4386",
+                        "surface-container": "#f0eded",
+                        "on-surface": "#1c1b1b",
+                        "background": "#fcf9f8",
+                        "surface-tint": "#bf0229",
+                        "on-primary-fixed": "#410007",
+                        "on-error": "#ffffff",
+                        "surface": "#fcf9f8",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#eae7e7",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-container": "#e2e3e3",
+                        "tertiary-container": "#636565",
+                        "on-primary-fixed-variant": "#92001c",
+                        "primary-fixed": "#ffdad8",
+                        "primary": "#9e001f",
+                        "surface-bright": "#fcf9f8",
+                        "on-background": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-container": "#2a4486",
+                        "outline-variant": "#e5bdbb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#9cb4fe",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#435b9f",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container-low": "#f6f3f2",
+                        "tertiary": "#4b4d4d",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#00174a",
+                        "inverse-primary": "#ffb3b1",
+                        "outline": "#906f6e",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-primary-container": "#ffdad8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "64px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 20px rgba(0, 35, 102, 0.08);
+        }
+
+        /* Motion and Micro-interactions */
+        @media (prefers-reduced-motion: no-preference) {
+            .bg-image-animate {
+                animation: fadeZoomIn 2s ease-out forwards;
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            @keyframes fadeZoomIn {
+                to { opacity: 1; transform: scale(1); }
+            }
+
+            .form-container-animate {
+                animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            @keyframes slideUpFade {
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .stagger-item {
+                opacity: 0;
+                transform: translateY(15px);
+                animation: glideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+            @keyframes glideIn {
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            /* Stagger delays for form fields */
+            form .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+            form .stagger-item:nth-child(2) { animation-delay: 0.2s; }
+            form .stagger-item:nth-child(3) { animation-delay: 0.3s; }
+            form .stagger-item:nth-child(4) { animation-delay: 0.4s; }
+            form .stagger-item:nth-child(5) { animation-delay: 0.5s; }
+            form .stagger-item:nth-child(6) { animation-delay: 0.6s; }
+            form .stagger-item:nth-child(7) { animation-delay: 0.7s; }
+
+            .input-interactive {
+                transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            }
+            .input-interactive:focus {
+                transform: scale(1.02);
+                border-color: #c8102e !important;
+                --tw-ring-color: #c8102e !important;
+            }
+
+            .btn-interactive {
+                transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            }
+            .btn-interactive:hover {
+                transform: translateY(-2px) scale(1.02);
+                box-shadow: 0 4px 12px rgba(200, 16, 46, 0.2);
+            }
+
+            .link-interactive {
+                transition: transform 0.2s ease, color 0.2s ease;
+                display: inline-block;
+            }
+            .link-interactive:hover {
+                transform: translateY(-1px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen flex flex-col antialiased">
+<!-- TopNavBar Suppressed: Transactional Screen (Register) -->
+<main class="flex-grow flex w-full h-full">
+<!-- Split Screen: Image Side -->
+<div class="hidden lg:block lg:w-1/2 relative bg-surface-container-high overflow-hidden">
+<img alt="Football stadium at sunset" class="absolute inset-0 w-full h-full object-cover bg-image-animate" data-alt="A wide, atmospheric shot of a modern professional football stadium empty before a big match. The lighting is dramatic, with high-key floodlights cutting through a subtle, majestic evening mist. The color palette emphasizes clean whites, deep architectural grays, and the vibrant emerald green of the perfectly manicured pitch. The overall mood is authoritative, premium, and intensely focused, perfectly aligning with a modern corporate athletics aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFnHBwC_1eQ3R91PTT3wigqc-2mgKpwEPib0UeihB7QuxeC1KATYiwhU1ciZteDeDXJnAZfeMaY0RwmCCIQs0kY1HRxb4CDjKLPFfb1ClG5kZbY8Gf9KVrx8Pwbw5l51DQqgODOtJ4581CFY8Hi3nWTIQul4IeF9t_Rlj-hAQ4wqa5lUNVGTjCFId_nobp3cPfo1P1ogzvhLKjAdIfU74GlKNg41v-0fs547CjlAv7HwsE4eG1MeSnQvoM0amIEditovzBVMfSN4M"/>
+<!-- Overlay for brand color tint and readability -->
+<div class="absolute inset-0 bg-inverse-surface/40 mix-blend-multiply"></div>
+<div class="absolute inset-0 p-margin-desktop flex flex-col justify-end">
+<div class="max-w-md text-on-primary">
+<h2 class="font-display-lg text-display-lg mb-gutter">Bergabunglah dengan Masa Depan Sepakbola.</h2>
+<p class="font-body-lg text-body-lg text-on-primary/90">Football of Sleman memberikan akses eksklusif ke dunia olahraga korporat profesional. Jadilah bagian dari komunitas kami.</p>
+</div>
+</div>
+</div>
+<!-- Split Screen: Form Side -->
+<div class="w-full lg:w-1/2 flex items-center justify-center p-margin-mobile md:p-margin-desktop bg-surface-container-lowest overflow-y-auto">
+<div class="w-full max-w-md space-y-gutter form-container-animate">
+<!-- Header -->
+<div class="text-center lg:text-left mb-section-gap">
+<div class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg font-extrabold text-primary-container mb-base">FOSE</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Buat Akun Baru</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Daftar untuk mendapatkan akses penuh ke portal.</p>
+</div>
+<!-- Registration Form -->
+<form action="#" class="space-y-base" method="POST">
+<!-- Full Name -->
+<div class="stagger-item">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase" for="fullName">Nama Lengkap</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-outline-variant rounded bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200 input-interactive" id="fullName" name="fullName" placeholder="Masukkan nama lengkap" required="" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="stagger-item">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase" for="email">Alamat Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">mail</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-outline-variant rounded bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200 input-interactive" id="email" name="email" placeholder="nama@email.com" required="" type="email"/>
+</div>
+</div>
+<!-- Phone Number -->
+<div class="stagger-item">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase" for="phone">Nomor Telepon</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">phone</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-outline-variant rounded bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200 input-interactive" id="phone" name="phone" placeholder="08123456789" required="" type="tel"/>
+</div>
+</div>
+<!-- Password -->
+<div class="stagger-item">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase" for="password">Kata Sandi</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-3 border border-outline-variant rounded bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200 input-interactive" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline hover:text-on-surface focus:outline-none" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="stagger-item">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase" for="confirmPassword">Konfirmasi Kata Sandi</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">lock_reset</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-3 border border-outline-variant rounded bg-surface text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-200 input-interactive" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Terms and Conditions -->
+<div class="flex items-start mt-4 mb-gutter stagger-item">
+<div class="flex items-center h-5">
+<input class="focus:ring-primary h-4 w-4 text-primary border-outline-variant rounded bg-surface" id="terms" name="terms" required="" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="font-body-md text-body-md text-on-surface-variant" for="terms">
+                                Saya menyetujui <a class="text-primary hover:text-primary-container font-semibold transition-colors duration-200" href="#">Syarat &amp; Ketentuan</a> serta <a class="text-primary hover:text-primary-container font-semibold transition-colors duration-200" href="#">Kebijakan Privasi</a> FOSE.
+                            </label>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded shadow-sm font-label-caps text-label-caps uppercase text-on-primary bg-primary-container hover:bg-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors duration-200 active:scale-95 stagger-item btn-interactive" type="submit">
+                        Register
+                    </button>
+</form>
+<!-- Login Link -->
+<div class="text-center mt-gutter">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Sudah punya akun? 
+                        <a class="font-semibold text-primary hover:text-primary-container transition-colors duration-200 link-interactive" href="#">Login di sini</a>
+</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Suppressed: Transactional Screen -->
+</body></html>

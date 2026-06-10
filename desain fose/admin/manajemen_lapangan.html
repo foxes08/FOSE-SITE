@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FOSE Admin - Manajemen Lapangan</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffdad8",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-container": "#2a4486",
+                        "inverse-surface": "#313030",
+                        "surface-tint": "#bf0229",
+                        "on-surface-variant": "#5c403f",
+                        "on-tertiary-container": "#e2e3e3",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "error": "#ba1a1a",
+                        "primary": "#9e001f",
+                        "on-secondary-fixed-variant": "#2a4386",
+                        "on-background": "#1c1b1b",
+                        "on-primary-fixed-variant": "#92001c",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-surface": "#1c1b1b",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-container": "#ffdad8",
+                        "surface-container": "#f0eded",
+                        "on-secondary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#e5bdbb",
+                        "outline": "#906f6e",
+                        "secondary-container": "#9cb4fe",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#636565",
+                        "surface-dim": "#dcd9d9",
+                        "primary-container": "#c8102e",
+                        "tertiary": "#4b4d4d",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "secondary": "#435b9f",
+                        "on-secondary-fixed": "#00174a",
+                        "on-primary-fixed": "#410007",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-primary": "#ffb3b1",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "64px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    },
+                    "animation": {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    "keyframes": {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-shadow { box-shadow: 0 4px 20px rgba(0, 35, 102, 0.08); transition: box-shadow 0.3s ease, transform 0.3s ease; }
+        .custom-shadow:hover { box-shadow: 0 8px 30px rgba(0, 35, 102, 0.12); transform: translateY(-4px); }
+        .stagger-1 { animation-delay: 100ms; }
+        .stagger-2 { animation-delay: 200ms; }
+        .stagger-3 { animation-delay: 300ms; }
+        .stagger-4 { animation-delay: 400ms; }
+        .stagger-5 { animation-delay: 500ms; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-inverse-surface fixed left-0 top-0 h-full w-64 z-50 border-r border-surface-variant dark:border-outline-variant flex flex-col p-4 gap-2">
+<!-- Header -->
+<div class="flex items-center gap-4 mb-8 px-2">
+<div aria-label="FOSE Crest" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold overflow-hidden">
+<img alt="FOSE Crest" class="w-full h-full object-cover" data-alt="A clean, minimalist crest design for a professional football league, featuring abstract geometric representations of a ball and goalposts in sharp high-contrast red and white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANCmsTlk4YpN5OVzf6Kd6xbPnyJUxeJHaQuSOKF9tlWJNbSv4nvdh0TIHNQbclf_DceMfagjhiV3vjACT7eBCslrH_4tBiQGMqAefC1QGd5ewml5iQ0KrPMLbSuerW7Qh8xz5zMQ3ROdfYhCq8IerAEmOhJ2WB3unIUN8LphUXzGBtIcqREKJNfB5NSlrzH_Fpq5x2qzr8h8jdIlu3DfpH6QplStMG3XPc7pnWiecnN_mJ891uYC7Z7m2YOpiPrKrwHKURWm-_kmw"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-extrabold text-on-surface">FOSE Admin</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Football of Sleman</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary-fixed transition-all duration-200 scale-95 active:scale-90 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200">dashboard</span>
+<span class="font-label-caps text-label-caps group-hover:underline decoration-primary underline-offset-4">Dashboard</span>
+</a>
+<!-- Manajemen Berita (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary-fixed transition-all duration-200 scale-95 active:scale-90 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200">newspaper</span>
+<span class="font-label-caps text-label-caps group-hover:underline decoration-primary underline-offset-4">Manajemen Berita</span>
+</a>
+<!-- Manajemen Klub (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary-fixed transition-all duration-200 scale-95 active:scale-90 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200">sports_soccer</span>
+<span class="font-label-caps text-label-caps group-hover:underline decoration-primary underline-offset-4">Manajemen Klub</span>
+</a>
+<!-- Manajemen Lapangan (ACTIVE) -->
+<a class="flex items-center gap-3 px-3 py-2 text-primary dark:text-primary-fixed-dim bg-primary-fixed dark:bg-primary-container font-bold rounded-lg scale-95 active:scale-90 shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stadium</span>
+<span class="font-label-caps text-label-caps">Manajemen Lapangan</span>
+</a>
+<!-- Manajemen Testimoni (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary-fixed transition-all duration-200 scale-95 active:scale-90 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200">reviews</span>
+<span class="font-label-caps text-label-caps group-hover:underline decoration-primary underline-offset-4">Manajemen Testimoni</span>
+</a>
+<!-- Manajemen Pesan (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary-fixed transition-all duration-200 scale-95 active:scale-90 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200">mail</span>
+<span class="font-label-caps text-label-caps group-hover:underline decoration-primary underline-offset-4">Manajemen Pesan</span>
+</a>
+<!-- Statistik (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary-fixed transition-all duration-200 scale-95 active:scale-90 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200">monitoring</span>
+<span class="font-label-caps text-label-caps group-hover:underline decoration-primary underline-offset-4">Statistik</span>
+</a>
+</div>
+<!-- Bottom Actions -->
+<div class="pt-4 border-t border-surface-variant mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high hover:text-primary dark:hover:text-primary-fixed transition-all duration-200 scale-95 active:scale-90 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200">lock</span>
+<span class="font-label-caps text-label-caps group-hover:underline decoration-primary underline-offset-4">Ganti Password</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-error hover:bg-error-container transition-all duration-200 scale-95 active:scale-90 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-200">logout</span>
+<span class="font-label-caps text-label-caps group-hover:underline decoration-error underline-offset-4">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<main class="ml-64 flex-1 flex flex-col relative h-full">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface w-full h-16 sticky top-0 z-40 border-b border-surface-variant dark:border-outline-variant shadow-sm flex justify-between items-center px-margin-desktop">
+<!-- Left (Empty for spacing based on JSON "search_bar: on_right") -->
+<div class="text-on-surface-variant font-label-caps text-label-caps flex items-center gap-2">
+<span class="hover:text-primary cursor-pointer transition-colors duration-200">Admin</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-bold hover:text-primary-container cursor-pointer transition-colors duration-200">Lokalitas</span>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4">
+<!-- Search Bar Placeholder -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant transition-colors duration-200">search</span>
+<input class="bg-surface-container pl-10 pr-4 py-2 rounded-full border border-surface-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 text-sm font-body-md w-64 hover:bg-surface-container-high" placeholder="Cari fasilitas..." type="text"/>
+</div>
+<div class="flex items-center gap-2 text-primary dark:text-primary-fixed">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-90">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-90">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden cursor-pointer ml-2 hover:ring-2 hover:ring-primary transition-all duration-200 hover:scale-105">
+<img alt="Administrator profile picture" class="w-full h-full object-cover" data-alt="A professional headshot of a sports administrator in a sharp suit, neutral background, bright even lighting typical of a corporate directory profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd6xM8EK_ZK6BgC58HShEwc-jh5eOllC_-nRbByDgLzmVFmwxJHPD8MdSbOKe1KbL6MWYOvZhLoleEnnBtASLPDcPMnoTyoKBuPM-ODAw_4-eQ2jTpyxJC_egxk6UfYDJZN62Hobo9pa1aatHlSuZ6yJx9Bbs1UgqoTORoUohfBPfRhdsz0xRrBGCpIUqzGRg9KNV1e0fk96Qa1X9k_kUJQRhjvQDI1WajXMCp8kU6ymaW0iMCFM0LMsb-vEpyXFB2NED5It2yQRU"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-margin-desktop bg-surface-bright">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 opacity-0 animate-fade-in-up stagger-1">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Manajemen Lapangan</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Kelola infrastruktur stadion, lapangan latihan, dan jadwal pemakaian.</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-caps text-label-caps flex items-center gap-2 hover:bg-primary-container hover:shadow-md transition-all duration-200 shadow-sm active:scale-95 transform">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Tambah Lapangan
+                    </button>
+</div>
+<!-- Bento Grid Layout for Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1: Main Stadium -->
+<article class="bg-surface border border-outline-variant rounded-xl overflow-hidden custom-shadow group flex flex-col h-full opacity-0 animate-fade-in-up stagger-2 hover:bg-surface-container-lowest transition-colors duration-300">
+<div class="relative h-48 overflow-hidden bg-surface-container">
+<img alt="Stadion Maguwoharjo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" data-alt="A wide architectural shot of a massive, modern football stadium bathed in bright daylight. The green pitch is pristine with sharp white lines, surrounded by tiered seating in a minimalist concrete structure. High contrast, professional sports photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtWs9lQBw-NtS9Q4NRYr35w2lrwQs1vASadgasFM3f2zZChU33B4JsmZpehFOH5vBdHielL595Jok451dH89dS2peaFVSxDDy88HZ1lUmDhB8F_z2QLXmjobdxqPPBS48f46h_8neF0NBr-JZjVxeVTvDhCEuy-9VQJE8-6Cg2Jot8NSBUKDyvJ6gdn5m_JOPi6ikFUkzv9tr71jRkJkJPZAV5Sr5M0teTUzrWHawuxm7zvwN_XnzdsRqKrov-v0Lyy5QPeY2cueI"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded font-label-caps text-label-caps flex items-center gap-1 shadow-sm animate-pulse-slow">
+<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                                DIPESAN PENUH
+                            </div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1 group-hover:text-primary transition-colors duration-300">Stadion Maguwoharjo</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                        Depok, Sleman
+                                    </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 mt-auto">
+<div class="bg-surface-container-low p-3 rounded border border-surface-variant group-hover:border-outline-variant transition-colors duration-300">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Kapasitas</p>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">31,700</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded border border-surface-variant group-hover:border-outline-variant transition-colors duration-300">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Tipe Rumput</p>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Zoysia Matrella</p>
+</div>
+</div>
+<div class="flex items-center gap-2 border-t border-surface-variant pt-4 mt-auto">
+<button class="flex-1 border border-outline text-secondary font-label-caps text-label-caps py-2 rounded hover:bg-secondary hover:text-on-secondary hover:border-secondary transition-all duration-300 active:scale-95 transform">Lihat Jadwal</button>
+<button class="w-10 h-10 border border-outline text-on-surface-variant rounded flex items-center justify-center hover:bg-secondary hover:text-on-secondary hover:border-secondary transition-all duration-300 active:scale-95 transform" title="Edit Fasilitas">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Training Ground -->
+<article class="bg-surface border border-outline-variant rounded-xl overflow-hidden custom-shadow group flex flex-col h-full opacity-0 animate-fade-in-up stagger-3 hover:bg-surface-container-lowest transition-colors duration-300">
+<div class="relative h-48 overflow-hidden bg-surface-container">
+<img alt="Lapangan Tridadi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" data-alt="A clean, well-maintained community football pitch under a clear blue sky. A solitary ball sits perfectly on the penalty spot. The setting is bright, airy, and athletic, devoid of clutter, emphasizing precision and readiness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRcYZ8Ye94-9I9GeAXx98ee5upXIko1kcHmSYOHEAuBek38yu-DEPGWBVvaO2h5bRjVFVT65wbZOueUX-_8Uu68jF5-VPdmZrs3G1G34uEnr5qgXJe89CIdEMzMtldDMGGpdbu23uPWA3RNrBFijFVxVVNozXbBQsHrNwT7yOsm_7uoOGPBhtSXQ6h8E3XqImsSru4kloHufp7P5qDFL9Z6sl-C1MLnGhey2olgCPX33u3XT_gHWm_HJourttz_c7v4sw8C2W2b3M"/>
+<div class="absolute top-4 right-4 bg-surface-container-high text-secondary px-3 py-1 rounded font-label-caps text-label-caps shadow-sm animate-pulse-slow">
+                                TERSEDIA
+                            </div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1 group-hover:text-primary transition-colors duration-300">Lapangan Tridadi</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                        Sleman Tengah
+                                    </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 mt-auto">
+<div class="bg-surface-container-low p-3 rounded border border-surface-variant group-hover:border-outline-variant transition-colors duration-300">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Kapasitas</p>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">5,000</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded border border-surface-variant group-hover:border-outline-variant transition-colors duration-300">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Tipe Rumput</p>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Sintetis FIFA</p>
+</div>
+</div>
+<div class="flex items-center gap-2 border-t border-surface-variant pt-4 mt-auto">
+<button class="flex-1 border border-outline text-secondary font-label-caps text-label-caps py-2 rounded hover:bg-secondary hover:text-on-secondary hover:border-secondary transition-all duration-300 active:scale-95 transform">Kelola Jadwal</button>
+<button class="w-10 h-10 border border-outline text-on-surface-variant rounded flex items-center justify-center hover:bg-secondary hover:text-on-secondary hover:border-secondary transition-all duration-300 active:scale-95 transform" title="Edit Fasilitas">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Maintenance -->
+<article class="bg-surface border border-outline-variant rounded-xl overflow-hidden custom-shadow group flex flex-col h-full opacity-0 animate-fade-in-up stagger-4 hover:bg-surface-container-lowest transition-colors duration-300">
+<div class="relative h-48 overflow-hidden bg-surface-container">
+<div class="absolute inset-0 bg-inverse-surface/10 z-10 pointer-events-none group-hover:bg-inverse-surface/5 transition-colors duration-300"></div>
+<img alt="Lapangan UNY" class="w-full h-full object-cover grayscale group-hover:scale-110 transition-transform duration-700 ease-in-out" data-alt="A sprawling athletic complex viewed from a low angle. The focus is on the textured green turf, but the image is desaturated to convey a sense of inactivity or maintenance mode. The lighting is overcast but bright, fitting a modern architectural aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxeQrSPUDTOEI_5w-KXoxS8BYCL8daGgpXfwuP7mOvcsVGrlsTGpP_2_q4RGjGftQu-Gd1CoqttnYjG7m8HRRdQM0CG_xV6So6NNVGndXu6sh3GwU4LvliMTsbXDyAlyiqh2bYCidDDzc70J132kK_j6tFDr1NDKMMPv3FWvKc1o5KxYBkjwjR1vFoMT1uo5uCMsoTuoO8jSHeRj5vm-nHWyJjTc969oAVR-dft3TthCK54XPlH0EA6wbv3msMfX-A1BkDvRGdHpo"/>
+<div class="absolute top-4 right-4 bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded font-label-caps text-label-caps shadow-sm z-20 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">handyman</span>
+                                PERAWATAN
+                            </div>
+</div>
+<div class="p-6 flex flex-col flex-1 opacity-75 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1 group-hover:text-primary transition-colors duration-300">Lapangan UNY</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                        Depok, Sleman
+                                    </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 mt-auto">
+<div class="bg-surface-container-low p-3 rounded border border-surface-variant group-hover:border-outline-variant transition-colors duration-300">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Kapasitas</p>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">2,500</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded border border-surface-variant group-hover:border-outline-variant transition-colors duration-300">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Tipe Rumput</p>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Alami</p>
+</div>
+</div>
+<div class="flex items-center gap-2 border-t border-surface-variant pt-4 mt-auto">
+<button class="flex-1 bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps py-2 rounded cursor-not-allowed" disabled="">Jadwal Ditutup</button>
+<button class="w-10 h-10 border border-outline text-on-surface-variant rounded flex items-center justify-center hover:bg-secondary hover:text-on-secondary hover:border-secondary transition-all duration-300 active:scale-95 transform" title="Edit Fasilitas">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</main>
+</body></html>

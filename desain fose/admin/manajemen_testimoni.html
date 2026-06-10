@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Testimoni - FOSE Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffdad8",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-container": "#2a4486",
+                        "inverse-surface": "#313030",
+                        "surface-tint": "#bf0229",
+                        "on-surface-variant": "#5c403f",
+                        "on-tertiary-container": "#e2e3e3",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "error": "#ba1a1a",
+                        "primary": "#9e001f",
+                        "on-secondary-fixed-variant": "#2a4386",
+                        "on-background": "#1c1b1b",
+                        "on-primary-fixed-variant": "#92001c",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-surface": "#1c1b1b",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-container": "#ffdad8",
+                        "surface-container": "#f0eded",
+                        "on-secondary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#e5bdbb",
+                        "outline": "#906f6e",
+                        "secondary-container": "#9cb4fe",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#636565",
+                        "surface-dim": "#dcd9d9",
+                        "primary-container": "#c8102e",
+                        "tertiary": "#4b4d4d",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "secondary": "#435b9f",
+                        "on-secondary-fixed": "#00174a",
+                        "on-primary-fixed": "#410007",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-primary": "#ffb3b1",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "64px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-shadow { box-shadow: 0 4px 20px rgba(0, 35, 102, 0.08); }
+        .hover-shadow:hover { box-shadow: 0 10px 30px rgba(0, 35, 102, 0.12); }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+            .hover-scale {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low fixed left-0 top-0 h-full w-64 z-50 border-r border-surface-variant flex flex-col p-4 gap-2">
+<div class="mb-8 px-4 flex items-center gap-3">
+<img alt="FOSE Crest" class="w-10 h-10 rounded-full border border-surface-variant" data-alt="A clean, modern geometric crest logo designed for a professional sports organization. The logo features sharp angles and a minimalist aesthetic, utilizing a deep crimson red and stark white color palette. The design is displayed on a pristine white background with flat, even lighting to emphasize its crisp vector-like quality. The mood is authoritative and structured, fitting a high-end athletic brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz5SJqFqUmpDJzv5VouvJXqL39mlOt6F5B8LeFqgBW9cSDtyzpz0FM47BrvqeUmEJHHW23IrkAPJOw4oNZBlL177MEaLmuxB8nUAxosN9EfyKI-F4byGqHxXXMaiNNnRW7Lgye28c5d53yClWt4S0ovRhmXe4VYB2SKmwdZ7CgYWc69by7eaz3b6gsjFJRHkT7IEgMo8dandFoM-5Bihl3krw56uzqBpmqut8GNFRHr3KFOxubjr2gmfnd6fX_Hv5KTc0JoksOiK4"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-extrabold text-on-surface">FOSE Admin</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Football of Sleman</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 flex-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 scale-95 active:scale-90 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 scale-95 active:scale-90 rounded-lg" href="#">
+<span class="material-symbols-outlined">newspaper</span>
+                Manajemen Berita
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 scale-95 active:scale-90 rounded-lg" href="#">
+<span class="material-symbols-outlined">sports_soccer</span>
+                Manajemen Klub
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 scale-95 active:scale-90 rounded-lg" href="#">
+<span class="material-symbols-outlined">stadium</span>
+                Manajemen Lapangan
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-primary bg-primary-fixed font-bold rounded-lg transition-all duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">reviews</span>
+                Manajemen Testimoni
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 scale-95 active:scale-90 rounded-lg" href="#">
+<span class="material-symbols-outlined">mail</span>
+                Manajemen Pesan
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 scale-95 active:scale-90 rounded-lg" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+                Statistik
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-surface-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 scale-95 active:scale-90 rounded-lg" href="#">
+<span class="material-symbols-outlined">lock</span>
+                Ganti Password
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 scale-95 active:scale-90 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface w-full h-16 sticky top-0 z-40 border-b border-surface-variant shadow-sm flex justify-between items-center px-margin-desktop">
+<div class="font-headline-md text-headline-md font-bold text-primary">FOSE Portal</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant transition-colors peer-focus:text-primary">search</span>
+<input class="peer pl-10 pr-4 py-2 border border-surface-variant rounded-DEFAULT focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body-md text-body-md bg-surface-container-lowest w-64 focus:w-80 transition-all duration-300" placeholder="Search testimonials..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-md text-body-md">
+<button class="hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="Administrator profile picture" class="w-8 h-8 rounded-full border border-surface-variant cursor-pointer hover:scale-105 transition-transform" data-alt="A professional headshot of a middle-aged male administrator looking confidently at the camera. He is wearing a dark, tailored corporate suit against a clean, light grey minimalist studio background. The lighting is soft, even, and high-key, emphasizing a modern, approachable yet authoritative corporate aesthetic. The overall mood is serious but welcoming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwM_iJq575EBXU4kSaN4rVTrsCt3wLEdIi9FD5z_tv0TBXUGeyiBaHf-VfEmnJbzpHMjCpEWRQyWxy5lpEchben8x_rtODftnk1gEyH65FW3eUusraya2WYJ9Dmcwu5jVQ7Bc7OFge5AD1ZtmXRNNQzjvfOHdoysOp44W3XdpU4KQV_9eP6h23QU1Wn29-Fmwg5v9GsB-cQ1H_PdCg7KevdARFjHXVROZTuK0bXFsBEXZxcuc9X3kKfsZQlVFHdW4gTQp_3or8aLc"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-gutter md:p-margin-desktop flex flex-col gap-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 animate-fade-in-up">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Manajemen Testimoni</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Review and manage community feedback.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-surface-variant rounded-lg font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-low hover:text-primary hover:border-primary transition-all duration-300 flex items-center gap-2 focus:ring-2 focus:ring-primary/20 focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+</div>
+</div>
+<!-- Analytics Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl custom-shadow flex flex-col gap-2 animate-fade-in-up delay-100 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Total Testimonials</span>
+<span class="font-display-lg text-display-lg text-on-surface">1,248</span>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl custom-shadow flex flex-col gap-2 border-l-4 border-l-secondary-container animate-fade-in-up delay-200 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Pending Review</span>
+<span class="font-display-lg text-display-lg text-on-surface">24</span>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl custom-shadow flex flex-col gap-2 border-l-4 border-l-primary animate-fade-in-up delay-300 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Rejected / Hidden</span>
+<span class="font-display-lg text-display-lg text-on-surface">12</span>
+</div>
+</div>
+<!-- Testimonial Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1: Pending -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl custom-shadow flex flex-col overflow-hidden relative animate-fade-in-up delay-400 hover-shadow transition-all duration-300 hover:-translate-y-1">
+<div class="absolute top-4 right-4 bg-surface-container-high px-3 py-1 rounded-full font-label-caps text-[10px] text-on-surface-variant font-bold">PENDING</div>
+<div class="p-6 flex-1 flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center font-headline-md text-headline-md text-on-surface-variant">A</div>
+<div>
+<h3 class="font-headline-md text-[18px] leading-snug text-on-surface">Andi Setiawan</h3>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"Fasilitas lapangan sangat terawat dan jadwal selalu update. FOSE benar-benar membantu komunitas sepak bola lokal untuk berkembang."</p>
+</div>
+<div class="bg-surface-container-low border-t border-surface-variant p-4 flex gap-3 justify-between items-center">
+<div class="flex gap-2">
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-DEFAULT font-label-caps text-label-caps hover:bg-opacity-90 hover:scale-105 active:scale-95 transition-all duration-200">APPROVE</button>
+<button class="border border-primary text-primary px-4 py-2 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary hover:text-on-primary hover:scale-105 active:scale-95 transition-all duration-200">REJECT</button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-2 rounded-full hover:bg-surface-variant flex items-center justify-center hover:scale-110 duration-200" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Approved -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl custom-shadow flex flex-col overflow-hidden relative animate-fade-in-up delay-500 hover-shadow transition-all duration-300 hover:-translate-y-1">
+<div class="absolute top-4 right-4 bg-secondary-container px-3 py-1 rounded-full font-label-caps text-[10px] text-on-secondary-container font-bold">APPROVED</div>
+<div class="p-6 flex-1 flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<img alt="User avatar" class="w-12 h-12 rounded-full border border-surface-variant object-cover" data-alt="A portrait of a young athletic male smiling outdoors. He is wearing a casual sports jersey. The lighting is bright and natural, indicating a sunny day. The background is a slightly blurred green field, suggesting a sports environment. The mood is energetic and positive, fitting a sports community portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9f1WH6JBy-dBq-KMVl7uMOdcAvvD7gyxcahjW_aAJoeqn7AKvOnuBapseSyds183U5DuetEPUvWqkDR0sVNS6CeDIIJ32CAIR-PKqO3LSU39QQOs0o7tVncIw6caF-YfXnrm_m838jFGPPXKQ5m8Ie-rN59Eg7RJn5gg_w7cmyAw203ATVrOAG2enyjLibSkglFv9XQ5AR1k17ci8DdYtJ-54Gj0_-cTLn2qcmWlBKfyzhGhUsNffGLp-46OOyUYoCQ7VOfEweb8"/>
+<div>
+<h3 class="font-headline-md text-[18px] leading-snug text-on-surface">Budi Santoso</h3>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"Aplikasi yang luar biasa! Sangat mudah untuk mendaftarkan klub dan mengikuti turnamen. Berita yang disajikan juga sangat aktual."</p>
+</div>
+<div class="bg-surface-container-low border-t border-surface-variant p-4 flex gap-3 justify-between items-center">
+<div class="flex gap-2">
+<button class="border border-outline text-outline px-4 py-2 rounded-DEFAULT font-label-caps text-label-caps opacity-50 cursor-not-allowed">APPROVED</button>
+<button class="border border-surface-variant text-on-surface-variant px-4 py-2 rounded-DEFAULT font-label-caps text-label-caps hover:bg-surface-variant hover:text-on-surface hover:scale-105 active:scale-95 transition-all duration-200">HIDE</button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-2 rounded-full hover:bg-surface-variant flex items-center justify-center hover:scale-110 duration-200" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Pending -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl custom-shadow flex flex-col overflow-hidden relative animate-fade-in-up delay-600 hover-shadow transition-all duration-300 hover:-translate-y-1">
+<div class="absolute top-4 right-4 bg-surface-container-high px-3 py-1 rounded-full font-label-caps text-[10px] text-on-surface-variant font-bold">PENDING</div>
+<div class="p-6 flex-1 flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center font-headline-md text-headline-md text-on-surface-variant">C</div>
+<div>
+<h3 class="font-headline-md text-[18px] leading-snug text-on-surface">Citra Kirana</h3>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"Sistem booking lapangan kadang sering error di jam sibuk. Mohon diperbaiki servernya agar lebih stabil."</p>
+</div>
+<div class="bg-surface-container-low border-t border-surface-variant p-4 flex gap-3 justify-between items-center">
+<div class="flex gap-2">
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-DEFAULT font-label-caps text-label-caps hover:bg-opacity-90 hover:scale-105 active:scale-95 transition-all duration-200">APPROVE</button>
+<button class="border border-primary text-primary px-4 py-2 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary hover:text-on-primary hover:scale-105 active:scale-95 transition-all duration-200">REJECT</button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors p-2 rounded-full hover:bg-surface-variant flex items-center justify-center hover:scale-110 duration-200" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Rejected -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl custom-shadow flex flex-col overflow-hidden relative opacity-75 animate-fade-in-up delay-700 hover:opacity-100 hover-shadow transition-all duration-300 hover:-translate-y-1">
+<div class="absolute top-4 right-4 bg-error-container px-3 py-1 rounded-full font-label-caps text-[10px] text-on-error-container font-bold">REJECTED</div>
+<div class="p-6 flex-1 flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center font-headline-md text-headline-md text-on-surface-variant">D</div>
+<div>
+<h3 class="font-headline-md text-[18px] leading-snug text-on-surface">Deni Saputra</h3>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"Test spam promotion link here http://example.com buy cheap shoes."</p>
+</div>
+<div class="bg-surface-container-low border-t border-surface-variant p-4 flex gap-3 justify-between items-center">
+<div class="flex gap-2">
+<button class="border border-surface-variant text-on-surface-variant px-4 py-2 rounded-DEFAULT font-label-caps text-label-caps hover:bg-surface-variant hover:text-on-surface hover:scale-105 active:scale-95 transition-all duration-200">RESTORE</button>
+</div>
+<button class="text-error hover:bg-error-container transition-colors p-2 rounded-full flex items-center justify-center hover:scale-110 duration-200" title="Delete Permanently">
+<span class="material-symbols-outlined">delete_forever</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

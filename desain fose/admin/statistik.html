@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FOSE Admin - Statistik</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#ffdad8",
+                      "surface-container-high": "#eae7e7",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-secondary-container": "#2a4486",
+                      "inverse-surface": "#313030",
+                      "surface-tint": "#bf0229",
+                      "on-surface-variant": "#5c403f",
+                      "on-tertiary-container": "#e2e3e3",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#b3c5ff",
+                      "error": "#ba1a1a",
+                      "primary": "#9e001f",
+                      "on-secondary-fixed-variant": "#2a4386",
+                      "on-background": "#1c1b1b",
+                      "on-primary-fixed-variant": "#92001c",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-surface": "#1c1b1b",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "surface-variant": "#e5e2e1",
+                      "on-primary-container": "#ffdad8",
+                      "surface-container": "#f0eded",
+                      "on-secondary": "#ffffff",
+                      "background": "#fcf9f8",
+                      "surface-bright": "#fcf9f8",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface": "#fcf9f8",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#e5bdbb",
+                      "outline": "#906f6e",
+                      "secondary-container": "#9cb4fe",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-container": "#636565",
+                      "surface-dim": "#dcd9d9",
+                      "primary-container": "#c8102e",
+                      "tertiary": "#4b4d4d",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "secondary": "#435b9f",
+                      "on-secondary-fixed": "#00174a",
+                      "on-primary-fixed": "#410007",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#f6f3f2",
+                      "inverse-primary": "#ffb3b1",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-gap": "64px",
+                      "container-max": "1280px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Hanken Grotesk"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "body-lg": ["Inter"],
+                      "label-caps": ["JetBrains Mono"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                      "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+              },
+              "boxShadow": {
+                  "subtle": "0 4px 20px rgba(0, 35, 102, 0.08)",
+                  "hover": "0 8px 30px rgba(0, 35, 102, 0.12)"
+              },
+              "animation": {
+                  "fade-in-up": "fadeInUp 0.5s ease-out forwards",
+                  "grow-up": "growUp 0.8s ease-out forwards",
+                  "slide-right": "slideRight 0.8s ease-out forwards"
+              },
+              "keyframes": {
+                  "fadeInUp": {
+                      "0%": { opacity: "0", transform: "translateY(20px)" },
+                      "100%": { opacity: "1", transform: "translateY(0)" }
+                  },
+                  "growUp": {
+                      "0%": { transform: "scaleY(0)" },
+                      "100%": { transform: "scaleY(1)" }
+                  },
+                  "slideRight": {
+                      "0%": { width: "0" },
+                      "100%": { width: "var(--target-width)" }
+                  }
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: #fcf9f8; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .chart-bar {
+            transform-origin: bottom;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden bg-background text-on-surface font-body-md text-body-md">
+<!-- Mobile Nav Bar (Mockup for responsive completeness, JSON only provided SideNav) -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile h-16 border-b border-outline-variant bg-surface w-full z-40 shrink-0">
+<div class="font-headline-md text-headline-md font-extrabold text-primary">FOSE</div>
+<button class="material-symbols-outlined text-primary p-2">menu</button>
+</header>
+<!-- SideNavBar (from JSON) -->
+<aside class="hidden md:flex flex-col p-4 gap-2 w-64 h-full bg-surface-container-low border-r border-surface-variant z-50 shrink-0 font-label-caps text-label-caps text-primary">
+<!-- Header -->
+<div class="flex items-center gap-3 p-4 mb-6 border-b border-surface-variant pb-6">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md font-bold">F</div>
+<div>
+<div class="font-headline-md text-headline-md font-extrabold text-on-surface leading-tight">FOSE Admin</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Football of Sleman</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col gap-1 w-full flex-1">
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">newspaper</span>
+                Manajemen Berita
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">sports_soccer</span>
+                Manajemen Klub
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">stadium</span>
+                Manajemen Lapangan
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">reviews</span>
+                Manajemen Testimoni
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">mail</span>
+                Manajemen Pesan
+            </a>
+<!-- ACTIVE TAB -->
+<a class="flex items-center gap-3 p-3 rounded-lg text-primary bg-primary-fixed font-bold transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined fill-icon">monitoring</span>
+                Statistik
+            </a>
+</nav>
+<!-- Footer Nav -->
+<div class="flex flex-col gap-1 mt-auto border-t border-surface-variant pt-4">
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">lock</span>
+                Ganti Password
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto w-full flex flex-col relative">
+<div class="px-margin-mobile py-8 md:px-margin-desktop md:py-10 max-w-container-max mx-auto w-full flex flex-col gap-gutter">
+<!-- Header Section -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+<div>
+<h1 class="font-headline-md text-headline-md font-extrabold text-on-surface uppercase tracking-tight">Statistik Global</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Overview data metrik utama platform FOSE.</p>
+</div>
+<div class="flex items-center gap-2 border border-outline-variant bg-surface rounded-lg p-1 shadow-subtle">
+<button class="font-label-caps text-label-caps px-4 py-2 bg-surface-container-high text-on-surface rounded hover:bg-surface-variant transition-colors active:scale-95">Bulan Ini</button>
+<button class="font-label-caps text-label-caps px-4 py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded transition-colors active:scale-95">Tahun Ini</button>
+<button class="font-label-caps text-label-caps px-4 py-2 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded transition-colors active:scale-95">Keseluruhan</button>
+</div>
+</div>
+<!-- KPI Cards Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-base">
+<!-- KPI 1 -->
+<div class="bg-surface border border-outline-variant p-6 rounded-xl shadow-subtle flex flex-col gap-2 relative overflow-hidden group hover:shadow-hover hover:-translate-y-1 transition-all duration-300 opacity-0 animate-fade-in-up" style="animation-delay: 100ms;">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed opacity-50 rounded-full -mr-12 -mt-12 transition-transform duration-500 group-hover:scale-150"></div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-caps text-label-caps relative z-10">
+<span class="material-symbols-outlined text-primary">groups</span>
+                        Total Pengguna Aktif
+                    </div>
+<div class="font-display-lg text-display-lg font-extrabold text-on-surface relative z-10">12,450</div>
+<div class="flex items-center gap-1 text-sm font-medium text-[#2a4486] relative z-10"> <!-- using on-secondary-container -->
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                        +8.4% vs bulan lalu
+                    </div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface border border-outline-variant p-6 rounded-xl shadow-subtle flex flex-col gap-2 relative overflow-hidden group hover:shadow-hover hover:-translate-y-1 transition-all duration-300 opacity-0 animate-fade-in-up" style="animation-delay: 200ms;">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary-fixed opacity-50 rounded-full -mr-12 -mt-12 transition-transform duration-500 group-hover:scale-150"></div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-caps text-label-caps relative z-10">
+<span class="material-symbols-outlined text-secondary">sports_soccer</span>
+                        Klub Terdaftar
+                    </div>
+<div class="font-display-lg text-display-lg font-extrabold text-on-surface relative z-10">342</div>
+<div class="flex items-center gap-1 text-sm font-medium text-[#2a4486] relative z-10">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                        +12 klub baru
+                    </div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface border border-outline-variant p-6 rounded-xl shadow-subtle flex flex-col gap-2 relative overflow-hidden group hover:shadow-hover hover:-translate-y-1 transition-all duration-300 opacity-0 animate-fade-in-up" style="animation-delay: 300ms;">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary-fixed opacity-50 rounded-full -mr-12 -mt-12 transition-transform duration-500 group-hover:scale-150"></div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-caps text-label-caps relative z-10">
+<span class="material-symbols-outlined text-tertiary">stadium</span>
+                        Lapangan Aktif
+                    </div>
+<div class="font-display-lg text-display-lg font-extrabold text-on-surface relative z-10">86</div>
+<div class="flex items-center gap-1 text-sm font-medium text-on-surface-variant relative z-10">
+<span class="material-symbols-outlined text-[16px]">horizontal_rule</span>
+                        Stabil
+                    </div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-primary text-on-primary border border-primary p-6 rounded-xl shadow-subtle flex flex-col gap-2 relative overflow-hidden group hover:shadow-hover hover:-translate-y-1 transition-all duration-300 opacity-0 animate-fade-in-up" style="animation-delay: 400ms;">
+<div class="absolute bottom-0 right-0 w-32 h-32 bg-primary-container opacity-30 rounded-full -mr-8 -mb-8 transition-transform duration-500 group-hover:scale-150"></div>
+<div class="flex items-center gap-2 text-primary-fixed font-label-caps text-label-caps relative z-10">
+<span class="material-symbols-outlined text-primary-fixed">local_fire_department</span>
+                        Total Engagement
+                    </div>
+<div class="font-display-lg text-display-lg font-extrabold text-on-primary relative z-10">1.2M</div>
+<div class="flex items-center gap-1 text-sm font-medium text-primary-fixed relative z-10">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                        +24% vs bulan lalu
+                    </div>
+</div>
+</section>
+<!-- Bento Grid Main Charts -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-base">
+<!-- Main Engagement Chart (Wide) -->
+<div class="lg:col-span-2 bg-surface border border-outline-variant rounded-xl shadow-subtle hover:shadow-hover transition-shadow duration-300 p-6 flex flex-col opacity-0 animate-fade-in-up" style="animation-delay: 500ms;">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Tren Engagement Pengguna</h2>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_horiz</button>
+</div>
+<!-- CSS Mock Line Chart -->
+<div class="flex-1 relative h-64 flex items-end justify-between pt-8 border-b border-outline-variant pb-2 gap-2">
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-on-surface-variant font-label-caps py-2 w-8">
+<span>10k</span>
+<span>5k</span>
+<span>0</span>
+</div>
+<div class="flex-1 flex items-end justify-between h-full pl-10">
+<!-- Bars representing line points -->
+<div class="w-full mx-1 h-[40%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-secondary transition-colors chart-bar animate-grow-up" style="animation-delay: 600ms;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs py-1 px-2 rounded font-label-caps opacity-0 animate-[fadeIn_0.2s_forwards]">4.2k</div></div>
+<div class="w-full mx-1 h-[55%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-secondary transition-colors chart-bar animate-grow-up" style="animation-delay: 650ms;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs py-1 px-2 rounded font-label-caps opacity-0 animate-[fadeIn_0.2s_forwards]">5.8k</div></div>
+<div class="w-full mx-1 h-[45%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-secondary transition-colors chart-bar animate-grow-up" style="animation-delay: 700ms;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs py-1 px-2 rounded font-label-caps opacity-0 animate-[fadeIn_0.2s_forwards]">4.8k</div></div>
+<div class="w-full mx-1 h-[70%] bg-primary opacity-80 rounded-t-sm relative group cursor-pointer hover:opacity-100 transition-opacity chart-bar animate-grow-up" style="animation-delay: 750ms;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs py-1 px-2 rounded font-label-caps opacity-0 animate-[fadeIn_0.2s_forwards]">7.1k</div></div>
+<div class="w-full mx-1 h-[65%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-secondary transition-colors chart-bar animate-grow-up" style="animation-delay: 800ms;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs py-1 px-2 rounded font-label-caps opacity-0 animate-[fadeIn_0.2s_forwards]">6.5k</div></div>
+<div class="w-full mx-1 h-[85%] bg-primary opacity-80 rounded-t-sm relative group cursor-pointer hover:opacity-100 transition-opacity chart-bar animate-grow-up" style="animation-delay: 850ms;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs py-1 px-2 rounded font-label-caps opacity-0 animate-[fadeIn_0.2s_forwards]">8.9k</div></div>
+<div class="w-full mx-1 h-[95%] bg-primary rounded-t-sm relative group cursor-pointer shadow-[0_0_10px_rgba(158,0,31,0.4)] hover:shadow-[0_0_15px_rgba(158,0,31,0.6)] transition-shadow chart-bar animate-grow-up" style="animation-delay: 900ms;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-xs py-1 px-2 rounded font-label-caps opacity-0 animate-[fadeIn_0.2s_forwards]">9.8k</div></div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex justify-between pl-10 mt-2 text-xs text-on-surface-variant font-label-caps">
+<span class="w-full text-center">Sen</span>
+<span class="w-full text-center">Sel</span>
+<span class="w-full text-center">Rab</span>
+<span class="w-full text-center">Kam</span>
+<span class="w-full text-center">Jum</span>
+<span class="w-full text-center">Sab</span>
+<span class="w-full text-center text-primary font-bold">Min</span>
+</div>
+</div>
+<!-- Registration Trend (Donut/Pie substitute via stacked bars) -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-subtle hover:shadow-hover transition-shadow duration-300 p-6 flex flex-col opacity-0 animate-fade-in-up" style="animation-delay: 600ms;">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-2">Distribusi Klub</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 text-sm">Berdasarkan divisi wilayah.</p>
+<div class="flex-1 flex flex-col justify-center gap-4">
+<!-- Bar 1 -->
+<div>
+<div class="flex justify-between text-sm font-label-caps mb-1">
+<span class="text-on-surface">Sleman Utara</span>
+<span class="text-primary font-bold">45%</span>
+</div>
+<div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full animate-slide-right" style="--target-width: 45%; animation-delay: 700ms;"></div>
+</div>
+</div>
+<!-- Bar 2 -->
+<div>
+<div class="flex justify-between text-sm font-label-caps mb-1">
+<span class="text-on-surface">Sleman Selatan</span>
+<span class="text-secondary font-bold">30%</span>
+</div>
+<div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full animate-slide-right" style="--target-width: 30%; animation-delay: 800ms;"></div>
+</div>
+</div>
+<!-- Bar 3 -->
+<div>
+<div class="flex justify-between text-sm font-label-caps mb-1">
+<span class="text-on-surface">Sleman Timur</span>
+<span class="text-tertiary font-bold">15%</span>
+</div>
+<div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full animate-slide-right" style="--target-width: 15%; animation-delay: 900ms;"></div>
+</div>
+</div>
+<!-- Bar 4 -->
+<div>
+<div class="flex justify-between text-sm font-label-caps mb-1">
+<span class="text-on-surface">Sleman Barat</span>
+<span class="text-outline font-bold">10%</span>
+</div>
+<div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full animate-slide-right" style="--target-width: 10%; animation-delay: 1000ms;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Lower Section: Tables/Lists -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-base mt-2">
+<!-- Popular Fields List -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-subtle hover:shadow-hover transition-shadow duration-300 flex flex-col overflow-hidden opacity-0 animate-fade-in-up" style="animation-delay: 700ms;">
+<div class="p-6 border-b border-outline-variant bg-surface-bright">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Lapangan Terpopuler</h2>
+</div>
+<div class="flex flex-col">
+<!-- Item -->
+<div class="flex items-center justify-between p-4 border-b border-surface-variant hover:bg-surface-container-low transition-colors opacity-0 animate-fade-in-up" style="animation-delay: 800ms;">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">stadium</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface text-base">Stadion Maguwoharjo</h3>
+<p class="text-sm text-on-surface-variant font-label-caps">Depok, Sleman</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-primary">124</div>
+<div class="text-xs text-on-surface-variant font-label-caps">Booking</div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex items-center justify-between p-4 border-b border-surface-variant hover:bg-surface-container-low transition-colors opacity-0 animate-fade-in-up" style="animation-delay: 900ms;">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">grass</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface text-base">Lapangan Tridadi</h3>
+<p class="text-sm text-on-surface-variant font-label-caps">Sleman Kota</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-on-surface">98</div>
+<div class="text-xs text-on-surface-variant font-label-caps">Booking</div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors opacity-0 animate-fade-in-up" style="animation-delay: 1000ms;">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">grass</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface text-base">Lapangan Prambanan</h3>
+<p class="text-sm text-on-surface-variant font-label-caps">Prambanan</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-on-surface">76</div>
+<div class="text-xs text-on-surface-variant font-label-caps">Booking</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activities (Simple Log) -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-subtle hover:shadow-hover transition-shadow duration-300 flex flex-col overflow-hidden opacity-0 animate-fade-in-up" style="animation-delay: 800ms;">
+<div class="p-6 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Aktivitas Terkini</h2>
+<button class="text-sm font-label-caps text-primary hover:underline transition-all">Lihat Semua</button>
+</div>
+<div class="flex flex-col p-4 gap-4">
+<div class="flex gap-4 opacity-0 animate-fade-in-up" style="animation-delay: 900ms;">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-primary mt-2"></div>
+<div class="w-px h-full bg-surface-variant mt-1"></div>
+</div>
+<div class="pb-4">
+<p class="text-sm font-bold text-on-surface">Klub Baru Terdaftar</p>
+<p class="text-sm text-on-surface-variant">"PSS Junior" mendaftar via portal web.</p>
+<p class="text-xs text-outline mt-1 font-label-caps">10 Menit yang lalu</p>
+</div>
+</div>
+<div class="flex gap-4 opacity-0 animate-fade-in-up" style="animation-delay: 1000ms;">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-secondary mt-2"></div>
+<div class="w-px h-full bg-surface-variant mt-1"></div>
+</div>
+<div class="pb-4">
+<p class="text-sm font-bold text-on-surface">Berita Dipublikasikan</p>
+<p class="text-sm text-on-surface-variant">Admin mengunggah "Hasil Liga Sleman Pekan ke-4".</p>
+<p class="text-xs text-outline mt-1 font-label-caps">2 Jam yang lalu</p>
+</div>
+</div>
+<div class="flex gap-4 opacity-0 animate-fade-in-up" style="animation-delay: 1100ms;">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-outline mt-2"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Pemesanan Lapangan</p>
+<p class="text-sm text-on-surface-variant">Stadion Maguwoharjo di-booking untuk 12 Nov.</p>
+<p class="text-xs text-outline mt-1 font-label-caps">5 Jam yang lalu</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

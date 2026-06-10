@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lapangan - FOSE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fcf9f8",
+                        "tertiary-container": "#636565",
+                        "on-secondary-container": "#2a4486",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#eae7e7",
+                        "tertiary": "#4b4d4d",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "secondary-container": "#9cb4fe",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "primary-container": "#c8102e",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary-container": "#e2e3e3",
+                        "background": "#fcf9f8",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-container": "#ffdad8",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#bf0229",
+                        "on-secondary-fixed": "#00174a",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary": "#ffffff",
+                        "primary": "#9e001f",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#2a4386",
+                        "inverse-primary": "#ffb3b1",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-primary-fixed": "#410007",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "outline-variant": "#e5bdbb",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-surface-variant": "#5c403f",
+                        "surface-container": "#f0eded",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed-variant": "#92001c",
+                        "primary-fixed": "#ffdad8",
+                        "secondary": "#435b9f",
+                        "outline": "#906f6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "section-gap": "64px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-ambient {
+            box-shadow: 0 4px 20px rgba(0, 35, 102, 0.08);
+        }
+        .input-focus-ring:focus-within {
+            border-color: #9e001f;
+            border-width: 2px;
+            padding: calc(0.75rem - 1px) calc(1rem - 1px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface docked full-width top-0 border-b border-outline-variant z-50 relative">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-gutter">
+<a class="text-headline-md font-headline-md font-extrabold text-primary" href="#">FOSE</a>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-6 ml-8">
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Berita</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Klub</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold font-label-caps text-label-caps opacity-80 transition-opacity" href="#">Lapangan</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Testimoni</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Kontak</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-4">
+<button class="text-primary font-label-caps text-label-caps hover:text-primary-fixed-variant transition-colors">Login</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-label-caps text-label-caps hover:bg-primary-fixed-variant transition-colors">Register</button>
+</div>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-section-gap">
+<!-- Page Header & Filters -->
+<div class="mb-section-gap transition-all duration-700 ease-out translate-y-0 opacity-100">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-4 text-on-surface">Direktori Lapangan</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-2xl">Temukan lapangan sepak bola terbaik di Kabupaten Sleman. Cari berdasarkan kecamatan atau nama lapangan untuk pemesanan dan informasi fasilitas.</p>
+<div class="flex flex-col md:flex-row gap-4">
+<div class="flex-grow bg-surface-container-lowest border border-outline-variant rounded flex items-center px-4 py-3 input-focus-ring transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant mr-3" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none w-full font-body-md text-on-surface placeholder-on-surface-variant focus:ring-0 p-0" placeholder="Cari nama lapangan atau kecamatan..." type="text"/>
+</div>
+<div class="flex-shrink-0 relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 pr-10 font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-full md:w-64 transition-all duration-300">
+<option value="">Semua Kecamatan</option>
+<option value="depok">Depok</option>
+<option value="gamping">Gamping</option>
+<option value="mlati">Mlati</option>
+<option value="ngaglik">Ngaglik</option>
+<option value="prambanan">Prambanan</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Field Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter transition-all duration-1000 delay-300">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-ambient flex flex-col group cursor-pointer hover:border-primary transition-colors hover:scale-105 hover:shadow-xl">
+<div class="h-48 relative overflow-hidden bg-surface-container">
+<img alt="Stadion Maguwoharjo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide angle shot of a large, modern soccer stadium empty on a sunny day. The perfectly manicured green grass is vibrant against the bright blue sky. Red and white seating is visible in the stands. The scene feels professional, expansive, and ready for action. High contrast lighting enhances the textures of the field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaWRyuP5l0Ebr1zwiT14LFcuCOaFWEKEERSs7M3a_E6103Is6NWFric3B2hWLbepL9I1oHSSTa6ILFc3D1iSmb9lM8UA38bsUbn_HExhIObc31yjIr7Q0qfjOslpdEvgnyEpmMhij9DDpmKxHNatv5pQegoVrG0BiaERmhp5VeY-Wy28RdoTgzW_gxhgCmzeyvmszjbt3EiJcJPNF-DOqb08KLFKVomV5sZ0QsBX4-aqJW0lt_jbXgY75oo22BAZ8Ljgz32Ee6ESI"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-2 py-1 rounded font-label-caps text-label-caps">
+                        Premium
+                    </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Stadion Maguwoharjo</h3>
+<div class="flex items-center text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Depok, Sleman</span>
+</div>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Rumput Alami</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Tribun Utama</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-ambient flex flex-col group cursor-pointer hover:border-primary transition-colors hover:scale-105 hover:shadow-xl">
+<div class="h-48 relative overflow-hidden bg-surface-container">
+<img alt="Lapangan Tridadi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A local community soccer field viewed from ground level. The grass is slightly worn near the goalpost. Trees line the background under a partly cloudy sky. The lighting is soft, suggesting late afternoon. The aesthetic is grounded, authentic, and emphasizes grassroots sports." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSGW3VJp4RODZr3-l4Y2coWEbnwIHp6gNHGjEHSDC98qesxcJsW42hMWstZxnvXa9Ll1OQmbMEDF60qupcrtm-jypGUb22OJTduiWaOB7GeySd_p9nvHUPnTkNcSPMelc66iqMPMDpmlAHkOALLG4YKoU-31-L5v58RPZccu5iyPrbqGTfcP3bWsjgwuGHyXqCWawcvD1Mch-83-KjillWeyPCpm9YJfTsdxUgTrFK4bTZxmhjud4y-WwucSLRihqIO8iCaPUR7_k"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Lapangan Tridadi</h3>
+<div class="flex items-center text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Sleman (Kota), Sleman</span>
+</div>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Rumput Alami</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Pencahayaan</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-ambient flex flex-col group cursor-pointer hover:border-primary transition-colors hover:scale-105 hover:shadow-xl">
+<div class="h-48 relative overflow-hidden bg-surface-container">
+<img alt="Lapangan Raden Ronggo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An aerial view of a vibrant green soccer field surrounded by a running track. Small bleachers are visible on one side. The setting sun casts long, dramatic shadows across the pitch. The overall mood is active and energetic, with a clean, modern corporate athleticism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB32-HFPgJCH1tFq-upyYsEyLCQ5gNm06zWhVof1C-527nQFDDYwlty0YJeXgK_2_rjAcVkZdEGgZqC6BAyUyABEYGCLEIOM6UQ3wil1nBdqT95G8f4yNfsG6DLQolsxYSfO9rKksW3Feutfa8H9VlEYLeLpUduPu1qRjWnVkELR7ercvvM-NDJdAArEbBnKhokNGB4ur9v-565GTsN5GqPsh0-Rnm-qAFjgO4hBULxQDqvSbctzNUhfj1JREDiBn2BWpbEL6NC0hU"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Lapangan Raden Ronggo</h3>
+<div class="flex items-center text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Kalasan, Sleman</span>
+</div>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Sintetis</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Jogging Track</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-ambient flex flex-col group cursor-pointer hover:border-primary transition-colors hover:scale-105 hover:shadow-xl">
+<div class="h-48 relative overflow-hidden bg-surface-container">
+<img alt="Lapangan UGM" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up shot of a soccer net with a blurred soccer field in the background. The white mesh of the net is sharply in focus against the soft green bokeh of the pitch. Bright daytime lighting creates a fresh, clean athletic aesthetic. The image feels immediate and focused on the details of the game." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9CSspN-J08djg8J4kbiwjP3v6oynVmRJ68a-rhSy2epIPqo4EEycdPshzu0UJih9-tq8go78ji6vqenMzWgMA139iFvfv4R6ArThHdpcra2oCBcdhms8XdBrs89MndduNwrYwx8q2scekKItYlLp377707GxoPRtn4vTASRpi8Gbo55G7mJSyIe71hFdk_jVTeep8upLlMiPtR-GH54YSVQpGcRD-fcUsxrHrkrwkGkxk75tbvjsYlwHCYrafGOopNnKmfY2M3qE"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Lapangan Pancasila UGM</h3>
+<div class="flex items-center text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Depok, Sleman</span>
+</div>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Rumput Alami</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Fasilitas Kampus</span>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-ambient flex flex-col group cursor-pointer hover:border-primary transition-colors hover:scale-105 hover:shadow-xl">
+<div class="h-48 relative overflow-hidden bg-surface-container">
+<img alt="Lapangan Denggung" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide view of a community sports park. A soccer field is centrally located, surrounded by tall, lush green trees. A paved walkway borders the field. The lighting is overcast, providing soft, even illumination. The scene conveys a sense of local pride and community gathering space within a minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0sd19QNwf7cKclzCMA5L49ys4JVSgtqL7E0DXPnAVxgDZdwDpv6Ayj3tIkv-iuqw7Wp_BixjCorbTPnwZVQZP7-r7Izq0r_6MHQ4IP5CW2Ro8vGmhsHDI4dJSlKKBKTEfFNeWRGH_EvmifzA3_Ro2alghYneP3mr4-SmLajOj_I028moHnF0VBiyr2p8SEG3SdjrD_gBUkdJQ7vI5iNN6qP0DwokX4QTnrV37Ln0vTZQbfdhVhIMTIysCvCIcIEsnUtpTWyB-n2o"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Lapangan Denggung</h3>
+<div class="flex items-center text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Sleman, Sleman</span>
+</div>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Ruang Publik</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Multi-fungsi</span>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-ambient flex flex-col group cursor-pointer hover:border-primary transition-colors hover:scale-105 hover:shadow-xl">
+<div class="h-48 relative overflow-hidden bg-surface-container">
+<img alt="Minisoccer Condongcatur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-quality artificial turf mini-soccer pitch illuminated by bright floodlights against a dark night sky. The vivid green turf contrasts sharply with the deep shadows. The lighting creates a dramatic, high-energy atmosphere. The overall style is clean, modern, and professional, emphasizing premium facilities." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjdrOTOW5Lxj7H6jE8Hs38XJScpD6dRlQJSLdNtNsfcIGV5w0MvW5UkqpmKpcVlDK3v61dZHHjjRjYXCpq7aQbtATmjXwOuQqeUq8_EFUukMkNKjs7RVV53DS8_oHAOD-a_ux2jMAszFGlHS2FJ0ALJ8_wm8pE_3nENeG6xPib3AA40UscyaKDWh72hdwgj9HJqZOidBDuy50Uusx5LFXyUhFd-k0WUk5oVi1wbmwKsHI__0bRIMX0FmvYARzHij8xe-FM0iwU30Y"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Minisoccer Condongcatur</h3>
+<div class="flex items-center text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Depok, Sleman</span>
+</div>
+<div class="mt-auto flex flex-wrap gap-2">
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Sintetis</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Malam Hari</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-caps text-label-caps text-on-surface-variant border border-outline-variant">Kafe</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center">
+<nav class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors disabled:opacity-50 duration-300" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded bg-primary text-on-primary font-label-caps text-label-caps duration-300">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant text-on-surface font-label-caps text-label-caps hover:border-primary hover:text-primary transition-colors duration-300">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant text-on-surface font-label-caps text-label-caps hover:border-primary hover:text-primary transition-colors duration-300">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</nav>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant full-width mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<a class="text-headline-md font-headline-md font-extrabold text-primary block mb-4" href="#">FOSE</a>
+<p class="font-body-md text-body-md text-on-surface-variant">Asosiasi Sepak Bola Kabupaten Sleman. Membangun prestasi dari akar rumput.</p>
+</div>
+<div class="md:col-span-2 grid grid-cols-2 gap-4">
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Berita</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Klub</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Lapangan</a>
+</nav>
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Testimoni</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Kontak</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors mt-4" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">Terms of Service</a>
+</nav>
+</div>
+</div>
+<div class="border-t border-outline-variant py-4 px-margin-mobile md:px-margin-desktop text-center md:text-left">
+<div class="max-w-container-max mx-auto">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Football of Sleman (FOSE). All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>
