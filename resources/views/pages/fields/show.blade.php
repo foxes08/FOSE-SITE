@@ -122,17 +122,6 @@
                         @endforeach
                     </div>
                 </section>
-
-                <section class="fose-card scroll-reveal rounded-lg bg-primary p-6 text-on-primary">
-                    <h2 class="headline mb-3">Booking Lapangan</h2>
-                    <p class="mb-6 text-on-primary/80">
-                        Hubungi pengelola untuk ketersediaan jadwal latihan, pertandingan, atau event komunitas.
-                    </p>
-                    <a href="tel:081234567890" class="label-caps flex items-center justify-center gap-2 rounded bg-on-primary px-4 py-3 text-primary hover:-translate-y-0.5 hover:shadow-lg">
-                        <span class="material-symbols-outlined text-base">call</span>
-                        Booking Jadwal
-                    </a>
-                </section>
             </aside>
         </div>
     </main>
