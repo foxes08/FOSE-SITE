@@ -22,10 +22,10 @@
         </nav>
 
         <div class="hidden items-center gap-3 md:flex">
-            <a href="#login" class="label-caps rounded border border-secondary px-4 py-2 text-secondary hover:bg-secondary hover:text-on-primary">
+            <a href="{{ route('login') }}" class="label-caps rounded border border-secondary px-4 py-2 text-secondary hover:bg-secondary hover:text-on-primary">
                 Login
             </a>
-            <a href="#register" class="label-caps rounded bg-primary px-4 py-2 text-on-primary hover:-translate-y-0.5 hover:bg-primary-container hover:shadow-md">
+            <a href="{{ route('register') }}" class="label-caps rounded bg-primary px-4 py-2 text-on-primary hover:-translate-y-0.5 hover:bg-primary-container hover:shadow-md">
                 Register
             </a>
         </div>
