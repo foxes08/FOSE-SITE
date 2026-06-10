@@ -129,6 +129,14 @@
         color: var(--color-primary);
     }
 
+    .club-filter-value {
+        font-family: var(--font-headline);
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--color-on-surface);
+    }
+
     .club-filter-option {
         transition: background-color 180ms ease, color 180ms ease, padding-left 180ms ease;
     }

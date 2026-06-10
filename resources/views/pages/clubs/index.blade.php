@@ -39,10 +39,7 @@
                 <p class="label-caps mb-3 block text-on-surface-variant">Filter Kecamatan</p>
                 <div class="relative" data-club-filter>
                     <button type="button" data-club-filter-trigger aria-haspopup="listbox" aria-expanded="false" class="club-filter-trigger group flex w-full items-center justify-between rounded border border-outline-variant bg-surface-container-lowest px-4 py-3 text-left text-on-surface shadow-sm outline-none hover:border-primary focus:border-primary focus:ring-2 focus:ring-primary/20">
-                        <span>
-                            <span class="label-caps mb-1 block text-on-surface-variant">Kecamatan</span>
-                            <span data-club-filter-label class="block text-lg font-medium leading-6">Semua Kecamatan</span>
-                        </span>
+                        <span data-club-filter-label class="club-filter-value block">Semua Kecamatan</span>
                         <span class="material-symbols-outlined club-filter-chevron text-on-surface-variant">expand_more</span>
                     </button>
 
