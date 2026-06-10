@@ -148,4 +148,119 @@ document.addEventListener('DOMContentLoaded', () => {
         syncClubFilterUI();
         applyClubFilters();
     }
+
+    const fieldDirectory = document.querySelector('[data-field-directory]');
+
+    if (fieldDirectory) {
+        const searchInput = fieldDirectory.querySelector('[data-field-search]');
+        const filterRoot = fieldDirectory.querySelector('[data-field-filter]');
+        const filterTrigger = fieldDirectory.querySelector('[data-field-filter-trigger]');
+        const filterMenu = fieldDirectory.querySelector('[data-field-filter-menu]');
+        const filterLabel = fieldDirectory.querySelector('[data-field-filter-label]');
+        const filterOptions = [...fieldDirectory.querySelectorAll('[data-field-filter-option]')];
+        const filterSummary = fieldDirectory.querySelector('[data-field-filter-summary]');
+        const fieldCards = [...fieldDirectory.querySelectorAll('[data-field-card]')];
+        const resultCount = fieldDirectory.querySelector('[data-field-result-count]');
+        const emptyState = fieldDirectory.querySelector('[data-field-empty]');
+        const pagination = fieldDirectory.querySelector('[data-field-pagination]');
+        const cardsPerPage = 6;
+        let activeDistrict = 'all';
+
+        const closeFieldFilterMenu = () => {
+            filterTrigger?.setAttribute('aria-expanded', 'false');
+            filterMenu?.classList.add('hidden');
+        };
+
+        const openFieldFilterMenu = () => {
+            filterTrigger?.setAttribute('aria-expanded', 'true');
+            filterMenu?.classList.remove('hidden');
+        };
+
+        const syncFieldFilterUI = () => {
+            filterOptions.forEach((option) => {
+                const isActive = option.dataset.value === activeDistrict;
+
+                option.classList.toggle('is-active', isActive);
+                option.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            if (filterLabel) {
+                const activeOption = filterOptions.find((option) => option.dataset.value === activeDistrict);
+                const optionText = activeOption?.querySelector('span')?.textContent?.trim();
+
+                filterLabel.textContent = optionText || 'Semua Kecamatan';
+            }
+        };
+
+        const applyFieldFilters = () => {
+            const keyword = (searchInput?.value || '').trim().toLowerCase();
+            let visibleCount = 0;
+
+            fieldCards.forEach((card) => {
+                const matchesDistrict = activeDistrict === 'all' || card.dataset.district === activeDistrict;
+                const matchesKeyword = !keyword || `${card.dataset.name} ${card.dataset.district}`.toLowerCase().includes(keyword);
+                const isVisible = matchesDistrict && matchesKeyword;
+
+                card.classList.toggle('hidden', !isVisible);
+
+                if (isVisible) {
+                    visibleCount += 1;
+                }
+            });
+
+            if (resultCount) {
+                resultCount.textContent = `Menampilkan ${visibleCount} lapangan`;
+            }
+
+            if (filterSummary) {
+                filterSummary.textContent = activeDistrict === 'all' ? 'Semua kecamatan' : `Kecamatan ${activeDistrict}`;
+            }
+
+            if (emptyState) {
+                emptyState.classList.toggle('hidden', visibleCount > 0);
+            }
+
+            if (pagination) {
+                const shouldShowPagination = visibleCount > cardsPerPage;
+                pagination.classList.toggle('hidden', !shouldShowPagination);
+                pagination.classList.toggle('flex', shouldShowPagination);
+            }
+        };
+
+        filterTrigger?.addEventListener('click', () => {
+            const isExpanded = filterTrigger.getAttribute('aria-expanded') === 'true';
+
+            if (isExpanded) {
+                closeFieldFilterMenu();
+                return;
+            }
+
+            openFieldFilterMenu();
+        });
+
+        filterOptions.forEach((option) => {
+            option.addEventListener('click', () => {
+                activeDistrict = option.dataset.value || 'all';
+                syncFieldFilterUI();
+                applyFieldFilters();
+                closeFieldFilterMenu();
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!filterRoot?.contains(event.target)) {
+                closeFieldFilterMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeFieldFilterMenu();
+            }
+        });
+
+        searchInput?.addEventListener('input', applyFieldFilters);
+        syncFieldFilterUI();
+        applyFieldFilters();
+    }
 });
