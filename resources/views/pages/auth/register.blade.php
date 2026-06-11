@@ -20,6 +20,11 @@
 
         <section class="flex min-h-screen w-full items-center justify-center overflow-y-auto bg-surface-container-lowest p-6 md:p-10 lg:w-1/2">
             <div class="w-full max-w-md">
+                <a href="{{ route('home') }}" class="label-caps mb-6 inline-flex items-center gap-2 text-secondary hover:text-primary">
+                    <span class="material-symbols-outlined text-base">arrow_back</span>
+                    Kembali ke Beranda
+                </a>
+
                 <div class="mb-10 text-center lg:text-left">
                     <a href="{{ route('home') }}" class="display-title mb-3 block text-primary-container">FOSE</a>
                     <h1 class="headline text-on-surface">Buat Akun Baru</h1>

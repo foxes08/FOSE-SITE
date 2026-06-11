@@ -55,12 +55,12 @@
 
         <div class="fose-container relative z-10 py-20">
             <div class="max-w-2xl">
-                <p class="label-caps mb-4 text-secondary">Football of Sleman</p>
-                <h1 class="display-title mb-6 text-primary">Bangkitkan Semangat Sepak Bola Sleman</h1>
-                <p class="mb-8 text-lg leading-8 text-on-surface-variant">
+                <p class="page-intro label-caps mb-4 text-secondary" style="--intro-delay: 60ms;">Football of Sleman</p>
+                <h1 class="page-intro display-title mb-6 text-primary" style="--intro-delay: 140ms;">Bangkitkan Semangat Sepak Bola Sleman</h1>
+                <p class="page-intro mb-8 text-lg leading-8 text-on-surface-variant" style="--intro-delay: 220ms;">
                     Platform informasi untuk berita, statistik, direktori klub, fasilitas lapangan, dan komunitas sepak bola Kabupaten Sleman.
                 </p>
-                <div class="flex flex-col gap-4 sm:flex-row">
+                <div class="page-intro flex flex-col gap-4 sm:flex-row" style="--intro-delay: 300ms;">
                     <a href="#berita" class="label-caps rounded bg-primary px-8 py-3 text-center text-on-primary hover:-translate-y-0.5 hover:bg-primary-container hover:shadow-lg">
                         Jelajahi Sekarang
                     </a>
@@ -85,7 +85,7 @@
 
         <div class="grid gap-6 md:grid-cols-3">
             @foreach ($news as $item)
-                <a href="{{ route('news.show', 'persikaba-menang-dramatis-atas-pss-sleman-b') }}" class="fose-card scroll-reveal group block overflow-hidden rounded-lg hover:-translate-y-1 hover:shadow-lg">
+                    <a href="{{ route('news.show', 'persikaba-menang-dramatis-atas-pss-sleman-b') }}" class="fose-card scroll-reveal group block overflow-hidden rounded-lg">
                     <div class="h-48 overflow-hidden bg-surface-container-high">
                         <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
                     </div>
@@ -116,7 +116,7 @@
 
             <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
                 @foreach ($clubs as $club)
-                    <a href="{{ route('clubs.show', 'ps-sleman-muda') }}" class="fose-card scroll-reveal group block rounded-lg p-6 text-center hover:-translate-y-1 hover:border-primary hover:shadow-lg">
+                    <a href="{{ route('clubs.show', 'ps-sleman-muda') }}" class="fose-card scroll-reveal group block rounded-lg p-6 text-center hover:border-primary">
                         <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-surface-container-high text-primary group-hover:bg-primary/10">
                             <span class="material-symbols-outlined text-4xl transition-transform group-hover:scale-110">{{ $club['icon'] }}</span>
                         </div>
@@ -141,7 +141,7 @@
 
         <div class="grid gap-6 md:grid-cols-3">
             @foreach ($fields as $field)
-                <article class="fose-card scroll-reveal group overflow-hidden rounded-lg hover:-translate-y-1 hover:shadow-lg">
+                <article class="fose-card scroll-reveal group overflow-hidden rounded-lg">
                     <div class="flex h-48 items-center justify-center bg-surface-container-high text-on-surface-variant/30">
                         <span class="material-symbols-outlined text-6xl transition-transform duration-500 group-hover:scale-110">image</span>
                     </div>
@@ -162,7 +162,7 @@
             <h2 class="headline scroll-reveal mb-8 text-center text-on-surface">Apa Kata Komunitas</h2>
             <div class="grid gap-6 md:grid-cols-3">
                 @foreach ($testimonials as $testimonial)
-                    <article class="fose-card scroll-reveal rounded-lg p-6 hover:-translate-y-1 hover:shadow-lg">
+                <article class="fose-card scroll-reveal rounded-lg p-6">
                         <div class="mb-4 flex text-primary">
                             @for ($i = 0; $i < 5; $i++)
                                 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>

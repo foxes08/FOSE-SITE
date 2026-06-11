@@ -5,6 +5,11 @@
 
 @section('content')
     <main class="fose-container py-16 md:py-20">
+        <a href="{{ route('clubs.index') }}" class="label-caps mb-6 inline-flex items-center gap-2 text-secondary hover:text-primary">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            Kembali ke Klub
+        </a>
+
         <section class="fose-card scroll-reveal mb-16 flex flex-col gap-8 rounded-lg bg-surface-container-low p-6 md:flex-row md:items-center">
             <div class="flex h-36 w-36 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-outline-variant bg-surface md:h-48 md:w-48">
                 <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=500&q=80" alt="Logo PS Sleman Muda" class="h-full w-full object-cover">
@@ -23,8 +28,8 @@
             </div>
         </section>
 
-        <div class="grid gap-6 md:grid-cols-12">
-            <section class="fose-card scroll-reveal rounded-lg p-6 md:col-span-8">
+        <div class="grid gap-6 lg:grid-cols-12">
+            <section class="fose-card scroll-reveal rounded-lg p-6 lg:col-span-8">
                 <h2 class="headline mb-4 border-b border-outline-variant pb-2 text-primary">Tentang Klub</h2>
                 <div class="space-y-4 leading-8 text-on-surface">
                     <p>PS Sleman Muda adalah salah satu klub sepak bola amatir terkemuka di wilayah Sleman, Yogyakarta. Didirikan dengan tujuan membina talenta lokal dan mempromosikan gaya hidup sehat melalui olahraga, klub ini telah menjadi pilar penting dalam komunitas sepak bola akar rumput.</p>
@@ -32,7 +37,7 @@
                 </div>
             </section>
 
-            <section class="fose-card scroll-reveal flex flex-col justify-between rounded-lg bg-surface-container-low p-6 md:col-span-4">
+            <section class="fose-card scroll-reveal flex flex-col justify-between rounded-lg bg-surface-container-low p-6 lg:col-span-4">
                 <div>
                     <h2 class="headline mb-4 border-b border-outline-variant pb-2 text-primary">Kontak</h2>
                     <ul class="space-y-4 text-on-surface">
@@ -59,7 +64,7 @@
                 </div>
             </section>
 
-            <section class="fose-card scroll-reveal rounded-lg p-6 md:col-span-6">
+            <section class="fose-card scroll-reveal rounded-lg p-6 lg:col-span-6">
                 <h2 class="headline mb-4 flex items-center gap-2 border-b border-outline-variant pb-2 text-primary">
                     <span class="material-symbols-outlined">calendar_month</span>
                     Jadwal Latihan
@@ -88,7 +93,7 @@
                 </div>
             </section>
 
-            <section class="fose-card scroll-reveal flex flex-col rounded-lg p-6 md:col-span-6">
+            <section class="fose-card scroll-reveal flex flex-col rounded-lg p-6 lg:col-span-6">
                 <h2 class="headline mb-4 flex items-center gap-2 border-b border-outline-variant pb-2 text-primary">
                     <span class="material-symbols-outlined">stadium</span>
                     Homebase

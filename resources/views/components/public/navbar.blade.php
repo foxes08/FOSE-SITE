@@ -10,7 +10,7 @@
 @endphp
 
 <div data-mobile-nav-root>
-    <header class="sticky top-0 z-50 border-b border-outline-variant bg-surface/95 backdrop-blur">
+    <header data-site-nav class="site-nav fixed inset-x-0 top-0 z-50 border-b border-outline-variant bg-surface/95 backdrop-blur">
         <div class="fose-container flex h-20 items-center justify-between">
             <a href="{{ route('home') }}" class="headline text-primary hover:opacity-80">FOSE</a>
 
@@ -40,9 +40,9 @@
     <div class="mobile-nav-overlay fixed inset-0 z-[60] hidden md:hidden" data-mobile-nav-overlay>
         <button class="absolute inset-0 bg-[#20060c]/55 backdrop-blur-sm" type="button" aria-label="Tutup menu navigasi" data-mobile-nav-close></button>
 
-        <div id="mobile-nav-panel" class="mobile-nav-panel relative ml-auto flex h-full w-[min(100%,28rem)] flex-col overflow-hidden border-l border-primary/20 bg-primary text-on-primary shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
+        <div id="mobile-nav-panel" class="mobile-nav-panel relative ml-auto flex h-full min-h-0 w-[min(100%,28rem)] flex-col overflow-hidden border-l border-primary/20 bg-primary text-on-primary shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.15),transparent_32%),linear-gradient(180deg,rgba(255,255,255,0.08),transparent_40%)]"></div>
-            <div class="relative flex items-center justify-between border-b border-on-primary/15 px-6 py-5">
+            <div class="relative flex shrink-0 items-center justify-between border-b border-on-primary/15 px-6 py-5">
                 <div>
                     <p class="label-caps text-on-primary/70">Football of Sleman</p>
                     <p class="headline mt-1 text-on-primary">Menu</p>
@@ -52,7 +52,7 @@
                 </button>
             </div>
 
-            <div class="relative flex flex-1 flex-col px-6 pb-6 pt-8">
+            <div class="mobile-nav-scroll relative flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-6 pt-8">
                 <p class="mb-6 max-w-xs text-sm leading-6 text-on-primary/78">
                     Akses cepat ke berita, klub, lapangan, testimoni, dan kanal informasi FOSE langsung dari mobile.
                 </p>

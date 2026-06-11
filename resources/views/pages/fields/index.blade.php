@@ -66,7 +66,7 @@
 
 @section('content')
     <section class="fose-container min-h-screen py-16 md:py-20" data-field-directory>
-        <div class="scroll-reveal mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="page-intro mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between" style="--intro-delay: 40ms;">
             <div>
                 <p class="label-caps mb-4 text-secondary">Direktori FOSE</p>
                 <h1 class="display-title mb-3 text-on-surface">Direktori Lapangan</h1>
@@ -81,7 +81,7 @@
             </label>
         </div>
 
-        <div class="mb-8 grid gap-4 md:grid-cols-[220px_minmax(0,1fr)] md:items-end">
+        <div class="scroll-reveal mb-8 grid gap-4 md:grid-cols-[220px_minmax(0,1fr)] md:items-end" style="--reveal-delay: 80ms;">
             <div>
                 <p class="label-caps mb-3 block text-on-surface-variant">Filter Kecamatan</p>
                 <div class="relative" data-field-filter>
@@ -118,7 +118,7 @@
         <div class="min-h-[420px]" data-field-results-area>
             <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3" data-field-grid>
                 @foreach ($fields as $field)
-                    <a href="{{ route('fields.show', $field['slug']) }}" data-field-card data-name="{{ Str::lower($field['name']) }}" data-district="{{ $field['district'] }}" class="fose-card scroll-reveal group block overflow-hidden rounded-lg hover:-translate-y-1 hover:border-primary hover:shadow-lg">
+                    <a href="{{ route('fields.show', $field['slug']) }}" data-field-card data-name="{{ Str::lower($field['name']) }}" data-district="{{ $field['district'] }}" class="fose-card scroll-reveal group block overflow-hidden rounded-lg hover:border-primary" style="--reveal-delay: {{ min($loop->index * 90, 360) }}ms;">
                         <div class="relative h-56 overflow-hidden bg-surface-container-high">
                             @if ($field['image'])
                                 <img src="{{ $field['image'] }}" alt="{{ $field['name'] }}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -151,7 +151,7 @@
             </div>
         </div>
 
-        <nav class="scroll-reveal mt-12 hidden items-center justify-center gap-2" aria-label="Pagination" data-field-pagination>
+        <nav class="scroll-reveal mt-12 hidden items-center justify-center gap-2" aria-label="Pagination" data-field-pagination style="--reveal-delay: 180ms;">
             <button class="flex h-10 w-10 items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary" type="button">
                 <span class="material-symbols-outlined text-sm">chevron_left</span>
             </button>

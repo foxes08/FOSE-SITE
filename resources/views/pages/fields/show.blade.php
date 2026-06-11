@@ -51,7 +51,7 @@
         <section class="scroll-reveal mb-12">
             <a href="{{ route('fields.index') }}" class="label-caps mb-6 inline-flex items-center gap-2 text-secondary hover:text-primary">
                 <span class="material-symbols-outlined text-base">arrow_back</span>
-                Kembali ke Direktori
+                Kembali ke Lapangan
             </a>
 
             <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">

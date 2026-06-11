@@ -1,7 +1,16 @@
 import './bootstrap';
 
 document.addEventListener('DOMContentLoaded', async () => {
+    document.body.classList.add('is-loading');
+    window.requestAnimationFrame(() => {
+        document.body.classList.remove('is-loading');
+    });
+
     const revealItems = document.querySelectorAll('.scroll-reveal');
+
+    revealItems.forEach((item, index) => {
+        item.style.setProperty('--reveal-delay', `${Math.min(index * 80, 360)}ms`);
+    });
 
     if (!('IntersectionObserver' in window)) {
         revealItems.forEach((item) => item.classList.add('visible'));
@@ -22,17 +31,85 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     revealItems.forEach((item) => observer.observe(item));
 
-    const progressBar = document.getElementById('progress-bar');
+    const siteNav = document.querySelector('[data-site-nav]');
 
-    if (progressBar) {
-        window.addEventListener('scroll', () => {
-            const scrollTop = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const progress = height > 0 ? (scrollTop / height) * 100 : 0;
+    if (siteNav) {
+        let lastScrollY = window.scrollY;
+        let ticking = false;
 
-            progressBar.style.width = `${progress}%`;
-        });
+        const updateSiteNav = () => {
+            const currentScrollY = window.scrollY;
+            const scrollDelta = currentScrollY - lastScrollY;
+
+            if (currentScrollY < 80) {
+                siteNav.classList.remove('is-hidden');
+            } else if (scrollDelta > 8) {
+                siteNav.classList.add('is-hidden');
+            } else if (scrollDelta < -8) {
+                siteNav.classList.remove('is-hidden');
+            }
+
+            lastScrollY = currentScrollY;
+            ticking = false;
+        };
+
+        window.addEventListener(
+            'scroll',
+            () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateSiteNav);
+                    ticking = true;
+                }
+            },
+            { passive: true },
+        );
     }
+
+    const transitionDuration = 180;
+    const isModifiedClick = (event) =>
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a');
+
+        if (!link || isModifiedClick(event)) {
+            return;
+        }
+
+        const href = link.getAttribute('href');
+
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href === 'javascript:void(0)') {
+            return;
+        }
+
+        try {
+            const url = new URL(link.href, window.location.href);
+
+            if (url.origin !== window.location.origin) {
+                return;
+            }
+
+            const currentUrl = new URL(window.location.href);
+
+            if (url.pathname === currentUrl.pathname && url.search === currentUrl.search && url.hash === currentUrl.hash) {
+                return;
+            }
+
+            const target = link.getAttribute('target');
+
+            if (target && target !== '_self') {
+                return;
+            }
+
+            event.preventDefault();
+            document.body.classList.add('is-transitioning');
+            window.setTimeout(() => {
+                window.location.href = url.href;
+            }, transitionDuration);
+        } catch {
+            return;
+        }
+    });
 
     const mobileNavRoot = document.querySelector('[data-mobile-nav-root]');
 

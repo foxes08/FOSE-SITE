@@ -18,6 +18,11 @@
 
         <section class="flex min-h-screen w-full items-center justify-center bg-surface-container-lowest p-6 md:w-1/2 md:p-10">
             <div class="w-full max-w-md">
+                <a href="{{ route('home') }}" class="label-caps mb-6 inline-flex items-center gap-2 text-secondary hover:text-primary">
+                    <span class="material-symbols-outlined text-base">arrow_back</span>
+                    Kembali ke Beranda
+                </a>
+
                 <div class="mb-8 text-center md:hidden">
                     <a href="{{ route('home') }}" class="display-title text-primary-container">FOSE</a>
                 </div>

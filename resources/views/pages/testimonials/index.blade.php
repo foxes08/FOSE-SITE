@@ -59,7 +59,7 @@
 
             <div class="fose-card rounded-lg bg-surface-container-low p-6">
                 <p class="mb-4 italic text-on-surface-variant">"Wajib login/register untuk memberikan testimoni."</p>
-                <a href="{{ route('login') }}" class="label-caps inline-flex items-center gap-2 rounded bg-primary px-6 py-3 text-on-primary hover:-translate-y-0.5 hover:bg-primary-container hover:shadow-md">
+                <a href="{{ route('login') }}" class="label-caps inline-flex items-center gap-2 rounded bg-primary px-6 py-3 text-on-primary hover:bg-primary-container hover:shadow-md">
                     <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1">edit_square</span>
                     Tulis Testimoni
                 </a>
@@ -68,7 +68,7 @@
 
         <section class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             @foreach ($testimonials as $testimonial)
-                <article class="fose-card scroll-reveal group flex min-h-[360px] flex-col rounded-lg p-6 hover:-translate-y-1 hover:border-primary hover:shadow-lg">
+                <article class="fose-card scroll-reveal group flex min-h-[360px] flex-col rounded-lg p-6 hover:border-primary">
                     <div class="mb-4 flex items-start justify-between gap-4">
                         <div class="flex text-primary">
                             @for ($i = 1; $i <= 5; $i++)

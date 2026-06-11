@@ -21,7 +21,7 @@
         <section class="fose-container py-16 md:py-20">
             <div class="grid gap-6 lg:grid-cols-12">
                 <aside class="space-y-4 lg:col-span-4">
-                    <article class="fose-card scroll-reveal rounded-lg p-6 hover:-translate-y-1 hover:shadow-lg">
+            <article class="fose-card scroll-reveal rounded-lg p-6">
                         <div class="mb-6 flex items-center gap-3">
                             <div class="flex h-10 w-10 items-center justify-center rounded bg-surface-container text-primary">
                                 <span class="material-symbols-outlined">support_agent</span>
@@ -40,7 +40,7 @@
                         </div>
                     </article>
 
-                    <article class="fose-card scroll-reveal rounded-lg p-6 hover:-translate-y-1 hover:shadow-lg">
+            <article class="fose-card scroll-reveal rounded-lg p-6">
                         <div class="mb-6 flex items-center gap-3">
                             <div class="flex h-10 w-10 items-center justify-center rounded bg-surface-container text-primary">
                                 <span class="material-symbols-outlined">location_on</span>

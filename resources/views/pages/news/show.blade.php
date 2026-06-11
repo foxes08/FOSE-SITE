@@ -4,9 +4,12 @@
 @section('description', 'Gol telat dari striker andalan mengamankan tiga poin krusial dalam derbi lokal Sleman.')
 
 @section('content')
-    <div class="fixed left-0 top-20 z-40 h-1 w-0 bg-primary transition-all duration-150" id="progress-bar"></div>
-
     <article class="fose-container max-w-4xl py-16 md:py-20">
+        <a href="{{ route('news.index') }}" class="label-caps mb-6 inline-flex items-center gap-2 text-secondary hover:text-primary">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            Kembali ke Berita
+        </a>
+
         <header class="scroll-reveal mb-8 text-center">
             <div class="mb-4 flex items-center justify-center gap-2">
                 <span class="label-caps rounded border border-outline-variant bg-surface-container-high px-3 py-1 text-secondary">Match Report</span>

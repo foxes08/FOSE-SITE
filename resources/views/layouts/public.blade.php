@@ -14,10 +14,10 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-background text-on-background antialiased">
+    <body class="page-shell min-h-screen bg-background text-on-background antialiased">
         <x-public.navbar />
 
-        <main>
+        <main class="pt-20">
             @yield('content')
         </main>
 
